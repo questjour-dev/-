@@ -1,0 +1,163 @@
+<svg width="720" height="1480" viewBox="0 0 720 1480" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="v5bg" x1="360" y1="0" x2="360" y2="1480" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F5F6F8"/>
+      <stop offset="1" stop-color="#EEF1F5"/>
+    </linearGradient>
+    <linearGradient id="ringBlue" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#8DB7FF"/>
+      <stop offset="100%" stop-color="#2563EB"/>
+    </linearGradient>
+    <style>
+      .title { font: 700 29px 'Microsoft YaHei', 'PingFang SC', sans-serif; fill: #1F2937; }
+      .section { font: 700 21px 'Microsoft YaHei', 'PingFang SC', sans-serif; fill: #1F2937; }
+      .body { font: 500 14px 'Microsoft YaHei', 'PingFang SC', sans-serif; fill: #4B5563; }
+      .meta { font: 500 12px 'Microsoft YaHei', 'PingFang SC', sans-serif; fill: #9CA3AF; }
+      .label { font: 600 12px 'Microsoft YaHei', 'PingFang SC', sans-serif; fill: #6B7280; }
+      .value { font: 500 14px 'Microsoft YaHei', 'PingFang SC', sans-serif; fill: #1F2937; }
+      .strong { font: 700 18px 'Microsoft YaHei', 'PingFang SC', sans-serif; fill: #1F2937; }
+      .num { font: 700 20px 'Microsoft YaHei', 'PingFang SC', sans-serif; fill: #1F2937; }
+      .ringNum { font: 700 26px 'Microsoft YaHei', 'PingFang SC', sans-serif; fill: #1F2937; }
+      .btn { font: 700 13px 'Microsoft YaHei', 'PingFang SC', sans-serif; }
+      .pill { font: 700 11px 'Microsoft YaHei', 'PingFang SC', sans-serif; }
+    </style>
+  </defs>
+
+  <rect width="720" height="1480" fill="url(#v5bg)"/>
+  <rect x="46" y="22" width="628" height="1436" rx="30" fill="#F7F8FA"/>
+  <rect x="46" y="22" width="628" height="1436" rx="30" stroke="#D9E1EA"/>
+
+  <text x="98" y="72" class="body" fill="#1F2937">9:41</text>
+  <rect x="576" y="54" width="72" height="28" rx="8" stroke="#1F2937" stroke-width="2"/>
+  <rect x="580" y="58" width="50" height="20" rx="4" fill="#1F2937"/>
+  <circle cx="540" cy="68" r="5" fill="#1F2937"/>
+  <circle cx="520" cy="68" r="5" fill="#1F2937"/>
+  <circle cx="500" cy="68" r="5" fill="#1F2937"/>
+
+  <path d="M94 124L70 148L94 172" stroke="#1F2937" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="272" y="160" class="title">系统配置</text>
+
+  <!-- Overview -->
+  <rect x="70" y="208" width="580" height="240" rx="16" fill="#FFFFFF" stroke="#E5E7EB"/>
+  <text x="98" y="252" class="title" font-size="22">概览</text>
+  <text x="98" y="298" class="strong">配置完成度</text>
+  <text x="242" y="298" class="strong" fill="#2563EB">75%</text>
+
+  <path d="M98 340L108 322L118 340H98Z" fill="#F6B300"/>
+  <text x="130" y="339" class="body">微信公众号：域名未校验</text>
+
+  <circle cx="108" cy="382" r="14" fill="#5DCB76"/>
+  <path d="M102 382L106 386L114 378" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="130" y="388" class="body">飞书：Webhook 可用</text>
+
+  <circle cx="108" cy="430" r="14" fill="#5DCB76"/>
+  <path d="M102 430L106 434L114 426" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="130" y="436" class="body">DeepSeek：最近测试成功</text>
+
+  <text x="98" y="420" class="body"></text>
+  <text x="98" y="470" class="meta">最后同步时间：2026-03-11 09:41:12</text>
+  <path d="M616 462L628 474L616 486" stroke="#C0C7D2" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Ring -->
+  <circle cx="548" cy="324" r="72" stroke="#E8EEF6" stroke-width="16"/>
+  <path d="M548 252 A72 72 0 1 1 493 422" stroke="url(#ringBlue)" stroke-width="16" stroke-linecap="round"/>
+  <circle cx="548" cy="324" r="56" fill="#FFFFFF"/>
+  <text x="513" y="336" class="ringNum">75%</text>
+  <text x="488" y="430" class="strong" font-size="16">状态完成 0.7%</text>
+
+  <!-- Card 1 -->
+  <rect x="70" y="470" width="580" height="250" rx="16" fill="#FFFFFF" stroke="#E5E7EB"/>
+  <rect x="88" y="488" width="44" height="44" rx="12" fill="#4CC557"/>
+  <circle cx="104" cy="506" r="10" fill="#FFFFFFE8"/>
+  <circle cx="118" cy="516" r="10" fill="#FFFFFFE8"/>
+  <circle cx="117" cy="506" r="3" fill="#4CC557"/>
+  <circle cx="100" cy="502" r="3" fill="#4CC557"/>
+  <path d="M111 518H123" stroke="#4CC557" stroke-width="2.4" stroke-linecap="round"/>
+  <text x="150" y="518" class="section">微信公众号</text>
+  <path d="M620 504L632 516L620 528" stroke="#A7AFBC" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="88" y1="548" x2="632" y2="548" stroke="#ECEFF3"/>
+
+  <text x="88" y="592" class="strong" font-size="16">AppID:</text>
+  <text x="190" y="592" class="value">wx1234567890bcdef</text>
+  <text x="88" y="642" class="strong" font-size="16">AppSecret:</text>
+  <rect x="202" y="620" width="402" height="36" rx="10" fill="#F7F8FA" stroke="#E6E9EF"/>
+  <text x="220" y="644" class="value" fill="#8C96A5">d81c5bf8••••</text>
+  <circle cx="580" cy="638" r="11" fill="#FFFFFF" stroke="#D9E0EA"/>
+  <path d="M574 638C577 633 583 633 586 638C583 643 577 643 574 638Z" stroke="#A3ACB9" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="580" cy="638" r="3" fill="#A3ACB9"/>
+  <text x="88" y="690" class="strong" font-size="16">服务域名:</text>
+  <text x="220" y="690" class="value">https://www.domain.com/wechat/callback</text>
+
+  <rect x="70" y="664" width="580" height="40" fill="#FFF9E8"/>
+  <path d="M88 689L96 675L104 689H88Z" fill="#F6B300"/>
+  <text x="114" y="688" class="body" fill="#A9781D">安全域名未配置</text>
+  <text x="524" y="688" class="body" fill="#8B94A1">重置资管阀</text>
+  <path d="M614 680L624 690L614 700" stroke="#C0C7D2" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <rect x="88" y="676" width="160" height="44" rx="10" fill="#2563EB"/>
+  <text x="132" y="704" class="btn" fill="#FFFFFF">发送测试</text>
+  <path d="M218 695L228 705L218 715" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="272" y="698" class="body">启用标绘结果：2026-03-11 16:36:12</text>
+  <text x="272" y="720" class="body">签名器通，请检查消息 Token</text>
+  <path d="M620 696L632 708L620 720" stroke="#A7AFBC" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Card 2 -->
+  <rect x="70" y="740" width="580" height="200" rx="16" fill="#FFFFFF" stroke="#E5E7EB"/>
+  <rect x="88" y="758" width="44" height="44" rx="12" fill="#10283F"/>
+  <path d="M98 780L110 770L122 780L110 790Z" fill="#A7D7FF"/>
+  <path d="M96 786H114L124 776" stroke="#5BC0FF" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="150" y="788" class="section">DeepSeek</text>
+  <path d="M620 774L632 786L620 798" stroke="#A7AFBC" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="88" y1="818" x2="632" y2="818" stroke="#ECEFF3"/>
+
+  <text x="88" y="860" class="strong" font-size="16">API Key</text>
+  <text x="196" y="860" class="value" fill="#6B7280">sk-380Pczt••••</text>
+  <rect x="300" y="840" width="304" height="36" rx="10" fill="#F7F8FA" stroke="#E6E9EF"/>
+  <text x="320" y="864" class="value" fill="#BEC6D2">••••••••••••••••••••••</text>
+  <circle cx="580" cy="858" r="11" fill="#FFFFFF" stroke="#D9E0EA"/>
+  <path d="M574 858C577 853 583 853 586 858C583 863 577 863 574 858Z" stroke="#A3ACB9" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="580" cy="858" r="3" fill="#A3ACB9"/>
+  <text x="88" y="910" class="strong" font-size="16">Base URL:</text>
+  <text x="220" y="910" class="value">https://api.deepseek.com/v1</text>
+
+  <rect x="88" y="900" width="160" height="44" rx="10" fill="#2563EB"/>
+  <text x="132" y="928" class="btn" fill="#FFFFFF">发送测试</text>
+  <path d="M218 919L228 929L218 939" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="278" y="926" class="body">最近延迟: 420ms</text>
+  <circle cx="534" cy="924" r="10" fill="#2563EB"/>
+  <path d="M530 918L538 924L530 930Z" fill="#FFFFFF"/>
+  <rect x="550" y="914" width="52" height="20" rx="10" fill="#EAF2FF"/>
+  <text x="559" y="928" class="pill" fill="#2563EB">应用副本</text>
+  <path d="M620 916L632 928L620 940" stroke="#A7AFBC" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Card 3 -->
+  <rect x="70" y="960" width="580" height="200" rx="16" fill="#FFFFFF" stroke="#E5E7EB"/>
+  <rect x="88" y="978" width="44" height="44" rx="12" fill="#2F8CFF"/>
+  <circle cx="110" cy="1000" r="14" fill="#FFF4CF"/>
+  <path d="M102 1000C102 995 106 991 112 991V984L122 994L112 1004V997C108 997 106 998 104 1001" stroke="#2F8CFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="150" y="1008" class="section">企微 Webhook</text>
+  <path d="M620 994L632 1006L620 1018" stroke="#A7AFBC" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="88" y1="1038" x2="632" y2="1038" stroke="#ECEFF3"/>
+
+  <text x="88" y="1080" class="strong" font-size="16">Webhook:</text>
+  <text x="220" y="1080" class="value">https://qyapi.weixin.qq...</text>
+  <text x="452" y="1080" class="value" fill="#BEC6D2">••••••••••••</text>
+  <circle cx="580" cy="1078" r="11" fill="#FFFFFF" stroke="#D9E0EA"/>
+  <path d="M574 1078C577 1073 583 1073 586 1078C583 1083 577 1083 574 1078Z" stroke="#A3ACB9" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="580" cy="1078" r="3" fill="#A3ACB9"/>
+  <text x="88" y="1130" class="strong" font-size="16">签名成安全配置:</text>
+  <text x="290" y="1130" class="value">文本、图片、卡片等</text>
+
+  <rect x="88" y="1120" width="160" height="44" rx="10" fill="#2563EB"/>
+  <text x="132" y="1148" class="btn" fill="#FFFFFF">发送测试</text>
+  <path d="M218 1139L228 1149L218 1159" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="278" y="1146" class="body">最近推送状态: </text>
+  <text x="394" y="1146" class="body" fill="#2563EB">成功</text>
+  <circle cx="534" cy="1144" r="10" fill="#2563EB"/>
+  <path d="M530 1138L538 1144L530 1150Z" fill="#FFFFFF"/>
+  <rect x="550" y="1134" width="52" height="20" rx="10" fill="#EAF2FF"/>
+  <text x="559" y="1148" class="pill" fill="#2563EB">应用副本</text>
+  <path d="M620 1136L632 1148L620 1160" stroke="#A7AFBC" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <rect x="276" y="1400" width="168" height="9" rx="4.5" fill="#111827"/>
+</svg>

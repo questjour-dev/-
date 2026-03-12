@@ -1,0 +1,320 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tianji Logistics Cloud Console</title>
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <div id="app">
+    <div class="tj-app">
+      
+    <aside class="tj-aside">
+      <div class="tj-aside-inner">
+        <div class="tj-aside-brand">
+          <img class="tj-aside-logo" src="/assets/tianji-logistics-mark.svg" alt="Tianji Logistics">
+          <div>
+            <div class="tj-aside-brand-title">Tianji Logistics</div>
+            <div class="tj-aside-brand-subtitle">Cloud Console</div>
+          </div>
+        </div>
+        <div class="tj-aside-section">控制台</div>
+        <nav class="tj-nav">
+      <a href="#overview" class="tj-nav-link " data-nav="overview">
+        <span class="tj-icon tj-icon--overview"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12.5 12 4l9 8.5"></path><path d="M6 10.5V20h12v-9.5"></path><path d="M10 20v-5h4v5"></path></svg></span>
+        <span>总览</span>
+      </a>
+    
+      <a href="#message-center" class="tj-nav-link is-active" data-nav="message-center">
+        <span class="tj-icon tj-icon--message"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h14a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H11l-4 4v-4H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z"></path></svg></span>
+        <span>信息模块</span>
+      </a>
+    
+      <a href="#agents" class="tj-nav-link " data-nav="agents">
+        <span class="tj-icon tj-icon--agent"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16"></path><path d="M7 3.5v6"></path><path d="M17 3.5v6"></path><rect x="4" y="8" width="16" height="12" rx="2"></rect></svg></span>
+        <span>Agent管理</span>
+      </a>
+    </nav>
+        <div class="tj-aside-footer">
+          <a href="#settings" class="tj-nav-link " data-nav="settings">
+            <span class="tj-icon tj-icon--settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v2.5"></path><path d="M12 18.5V21"></path><path d="M3 12h2.5"></path><path d="M18.5 12H21"></path><path d="m5.8 5.8 1.8 1.8"></path><path d="m16.4 16.4 1.8 1.8"></path><path d="m18.2 5.8-1.8 1.8"></path><path d="m7.6 16.4-1.8 1.8"></path><circle cx="12" cy="12" r="3.4"></circle></svg></span>
+            <span>系统配置</span>
+          </a>
+        </div>
+      </div>
+    </aside>
+  
+      <div class="tj-main">
+        
+    <header class="tj-header">
+      <div class="tj-header-meta">
+        <div class="tj-eyebrow">Cloud Platform</div>
+        <div class="tj-header-platform">tianji-cloud-01</div>
+      </div>
+      <div class="tj-header-actions">
+        <span class="tj-badge tj-badge--success">运行中</span>
+        <div class="tj-header-user">
+          <span class="tj-header-user-dot"></span>
+          <span>admin@demo.com</span>
+        </div>
+        <button class="tj-button tj-button--ghost" type="button" data-action="logout">
+          <span class="tj-icon tj-icon--logout"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 16.5 20 12l-5-4.5"></path><path d="M20 12H9"></path><path d="M10 4H5a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1h5"></path></svg></span>
+          <span>退出登录</span>
+        </button>
+      </div>
+    </header>
+  
+        <main class="tj-content">
+          
+    <section class="tj-page-hero">
+      <div class="tj-page-hero-main">
+        <div class="tj-eyebrow">Tianji Cloud</div>
+        <h1 class="tj-page-title">信息模块</h1>
+        <p class="tj-page-description">集中维护消息入口、指令路由、AI 收敛与信息回复的核心模块参数。</p>
+      </div>
+      <div class="tj-page-badges"><span class="tj-badge tj-badge--success">2/3 个模块启用</span><span class="tj-badge tj-badge--info">AI deepseek</span><span class="tj-badge tj-badge--neutral">最长超时 30000 ms</span></div>
+      
+    </section>
+  
+          
+    <div class="tj-page-stack">
+      <section class="tj-grid tj-grid--four">
+        
+    <section class="tj-metric">
+      <div class="tj-metric-label">模块总数</div>
+      <div class="tj-metric-value">3</div>
+      <div class="tj-metric-detail">信息模块内核当前登记的模块数量</div>
+    </section>
+  
+        
+    <section class="tj-metric">
+      <div class="tj-metric-label">已启用模块</div>
+      <div class="tj-metric-value">2</div>
+      <div class="tj-metric-detail">当前参与标准流程的模块数量</div>
+    </section>
+  
+        
+    <section class="tj-metric">
+      <div class="tj-metric-label">默认 AI</div>
+      <div class="tj-metric-value">deepseek</div>
+      <div class="tj-metric-detail">deepseek-chat</div>
+    </section>
+  
+        
+    <section class="tj-metric">
+      <div class="tj-metric-label">最大超时</div>
+      <div class="tj-metric-value">30000</div>
+      <div class="tj-metric-detail">当前模块清单里的最大超时毫秒</div>
+    </section>
+  
+      </section>
+
+      <section class="tj-message-shell">
+        <aside class="tj-message-sidebar tj-stack">
+          
+    <section class="tj-card ">
+      <div class="tj-card-head"><div><h3 class="tj-card-title">模块清单</h3><div class="tj-card-subtitle">左侧切换当前工作模块，右侧只编辑一个模块。</div></div><div class="tj-card-actions">
+              <button class="tj-button tj-button--secondary" type="button" data-action="add-module-row">
+                <span class="tj-icon tj-icon--plus"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14"></path><path d="M5 12h14"></path></svg></span>
+                <span>新增模块</span>
+              </button>
+            </div></div>
+      <div class="tj-card-body"><div class="tj-module-nav">
+    <button class="tj-module-nav-item is-active" type="button" data-action="set-module" data-index="0">
+      <div class="tj-module-nav-head">
+        <div class="tj-module-nav-title">��Ϣģ��</div>
+        <span class="tj-badge tj-badge--success">启用</span>
+      </div>
+      <div class="tj-module-nav-meta">message.center</div>
+      <div class="tj-module-nav-summary">ͳһ��ڡ�Э���жϡ�·�ɺͻظ�����</div>
+      <div class="tj-module-nav-foot">
+        <span>超时 15000 ms</span>
+        <span>ID message-center</span>
+      </div>
+    </button>
+  
+    <button class="tj-module-nav-item " type="button" data-action="set-module" data-index="1">
+      <div class="tj-module-nav-head">
+        <div class="tj-module-nav-title">ָ��·��</div>
+        <span class="tj-badge tj-badge--success">启用</span>
+      </div>
+      <div class="tj-module-nav-meta">router.command</div>
+      <div class="tj-module-nav-summary">��׼ָ��У�顢·�ɺ�ִ�зַ�</div>
+      <div class="tj-module-nav-foot">
+        <span>超时 8000 ms</span>
+        <span>ID command-router</span>
+      </div>
+    </button>
+  
+    <button class="tj-module-nav-item " type="button" data-action="set-module" data-index="2">
+      <div class="tj-module-nav-head">
+        <div class="tj-module-nav-title">DeepSeek �Ի�����</div>
+        <span class="tj-badge tj-badge--warning">停用</span>
+      </div>
+      <div class="tj-module-nav-meta">ai.deepseek</div>
+      <div class="tj-module-nav-summary">��Ȼ���Զ���׷�����׼ָ������</div>
+      <div class="tj-module-nav-foot">
+        <span>超时 30000 ms</span>
+        <span>ID deepseek-dialog</span>
+      </div>
+    </button>
+  </div></div>
+    </section>
+  
+          
+    <section class="tj-card ">
+      <div class="tj-card-head"><div><h3 class="tj-card-title">标准流程</h3><div class="tj-card-subtitle">弱化说明，只保留对当前页有帮助的核心路径。</div></div></div>
+      <div class="tj-card-body">
+              <ol class="tj-step-list">
+                <li><span>1</span><div><strong>接收消息</strong><p>所有渠道消息先进入信息模块统一整理。</p></div></li>
+                <li><span>2</span><div><strong>判断协议</strong><p>命中标准指令则直接进入路由模块。</p></div></li>
+                <li><span>3</span><div><strong>AI 收敛</strong><p>非标准指令时由 DeepSeek 补参后生成标准指令。</p></div></li>
+                <li><span>4</span><div><strong>统一回复</strong><p>业务结果回到信息模块，由它统一组织回复内容。</p></div></li>
+              </ol>
+            </div>
+    </section>
+  
+        </aside>
+
+        <div class="tj-message-main">
+          
+    <form id="modulesForm" class="tj-module-detail tj-stack">
+      <section class="tj-card tj-module-detail-card">
+        <div class="tj-card-head">
+          <div>
+            <h3 class="tj-card-title">��Ϣģ��</h3>
+            <div class="tj-card-subtitle">当前正在编辑信息模块的核心配置，保存后会写回云端模块清单。</div>
+          </div>
+          <div class="tj-card-actions">
+            <span class="tj-badge tj-badge--success">已启用</span>
+            <button class="tj-button tj-button--ghost tj-button--danger" type="button" data-action="remove-module-row" data-index="0">
+              <span class="tj-icon tj-icon--delete"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16"></path><path d="M9 7V4h6v3"></path><path d="M8 7l1 12h6l1-12"></path></svg></span>
+              <span>删除模块</span>
+            </button>
+          </div>
+        </div>
+        <div class="tj-card-body tj-stack">
+          <div class="tj-form-grid tj-form-grid--three">
+            <div class="tj-field">
+              <label class="tj-label">模块 ID</label>
+              <input class="tj-input" name="id" value="message-center">
+            </div>
+            <div class="tj-field">
+              <label class="tj-label">模块标题</label>
+              <input class="tj-input" name="title" value="��Ϣģ��">
+            </div>
+            <div class="tj-field">
+              <label class="tj-label">路由键</label>
+              <input class="tj-input" name="routeKey" value="message.center">
+            </div>
+          </div>
+          <div class="tj-form-grid tj-form-grid--two">
+            <div class="tj-field">
+              <label class="tj-label">启用状态</label>
+              <select class="tj-select" name="enabled">
+                <option value="true" selected="">启用</option>
+                <option value="false">停用</option>
+              </select>
+            </div>
+            <div class="tj-field">
+              <label class="tj-label">超时毫秒</label>
+              <input class="tj-input" name="timeoutMs" type="number" min="100" value="15000">
+            </div>
+          </div>
+          <div class="tj-field">
+            <label class="tj-label">模块摘要</label>
+            <textarea class="tj-textarea" rows="6" name="summary">ͳһ��ڡ�Э���жϡ�·�ɺͻظ�����</textarea>
+          </div>
+        </div>
+      </section>
+
+      <section class="tj-grid tj-grid--two">
+        
+    <section class="tj-card ">
+      <div class="tj-card-head"><div><h3 class="tj-card-title">运行规则</h3><div class="tj-card-subtitle">信息模块页只编辑当前选中模块，其余模块在左侧清单中切换。</div></div></div>
+      <div class="tj-card-body">
+            <div class="tj-stack">
+              <div class="tj-info-block">
+                <div class="tj-info-title">路由键</div>
+                <div class="tj-info-text">message.center</div>
+              </div>
+              <div class="tj-info-block">
+                <div class="tj-info-title">超时窗口</div>
+                <div class="tj-info-text">15000 ms</div>
+              </div>
+              <div class="tj-info-block">
+                <div class="tj-info-title">状态策略</div>
+                <div class="tj-info-text">当前模块已启用，可参与信息模块标准流程。</div>
+              </div>
+            </div>
+          </div>
+    </section>
+  
+        
+    <section class="tj-card ">
+      <div class="tj-card-head"><div><h3 class="tj-card-title">模块职责</h3><div class="tj-card-subtitle">这块弱化说明只保留核心职责，不再与主编辑区争视觉。</div></div></div>
+      <div class="tj-card-body">
+            <div class="tj-stack">
+              <div class="tj-info-block">
+                <div class="tj-info-title">接收层</div>
+                <div class="tj-info-text">所有渠道消息先进信息模块，再判断是否命中标准指令。</div>
+              </div>
+              <div class="tj-info-block">
+                <div class="tj-info-title">收敛层</div>
+                <div class="tj-info-text">非标准指令由 DeepSeek 多轮补参后转成标准指令。</div>
+              </div>
+              <div class="tj-info-block">
+                <div class="tj-info-title">回复层</div>
+                <div class="tj-info-text">业务结果回到信息模块，由它统一组织回复内容并返回渠道。</div>
+              </div>
+            </div>
+          </div>
+    </section>
+  
+      </section>
+
+      <div class="tj-form-actions">
+        <button class="tj-button tj-button--primary" type="submit">保存模块配置</button>
+      </div>
+    </form>
+  
+        </div>
+      </section>
+    </div>
+  
+        </main>
+      </div>
+    </div>
+  </div>
+    <script>
+      window.location.hash = 'message-center';
+      const mockBootstrap = {
+        authenticated: true,
+        user: { email: 'admin@demo.com' },
+        loginHint: { email: 'admin@demo.com' },
+        dashboard: { status: 'running', platformId: 'tianji-cloud-01', startedAt: new Date().toISOString(), relay: { publicUrl: 'wss://cloud.tianji.ai/relay/local-bridge' }, stats: { connectedAgents: 3, registeredAgents: 5, eventsReceived: 1248, commandsIssued: 72 } },
+        config: {
+          relay: { bindHost: '0.0.0.0', port: 9081, path: '/relay/local-bridge', publicUrl: 'wss://cloud.tianji.ai/relay/local-bridge', sharedToken: 'cloud-token-demo', pingIntervalMs: 20000, allowUnknownBridges: false, knownBridges: [] },
+          channels: { personalWechat: { enabled: true }, enterpriseWechat: { enabled: false }, officialAccount: { enabled: true, appId: 'wx-demo-app-id', appSecret: 'wx-demo-app-secret', token: 'wx-demo-token', encodingAesKey: 'wx-demo-encoding-key' } },
+          ai: { provider: 'deepseek', baseUrl: 'https://api.deepseek.com', apiKey: 'sk-demo', model: 'deepseek-chat', systemPrompt: '�����켣 AI ��ָ������ģ�顣' },
+          integrations: { feishu: { enabled: true, appId: 'cli_demo', appSecret: 'secret_demo', webhookUrl: 'https://open.feishu.cn/demo' }, wecomGroupWebhook: { enabled: true, webhookUrl: 'https://qyapi.weixin.qq.com/cgi-bin/webhook/send?key=demo', secret: 'demo-secret', mentionAll: false, keyword: '�켣' } },
+          modules: [
+            { id: 'message-center', title: '��Ϣģ��', routeKey: 'message.center', enabled: true, timeoutMs: 15000, summary: 'ͳһ��ڡ�Э���жϡ�·�ɺͻظ�����' },
+            { id: 'command-router', title: 'ָ��·��', routeKey: 'router.command', enabled: true, timeoutMs: 8000, summary: '��׼ָ��У�顢·�ɺ�ִ�зַ�' },
+            { id: 'deepseek-dialog', title: 'DeepSeek �Ի�����', routeKey: 'ai.deepseek', enabled: false, timeoutMs: 30000, summary: '��Ȼ���Զ���׷�����׼ָ������' }
+          ]
+        },
+        bridges: [],
+        logs: { recentEvents: [], recentCommandResults: [] }
+      };
+      window.fetch = async (path) => {
+        const url = typeof path === 'string' ? path : path.url;
+        const ok = (payload) => new Response(JSON.stringify(payload), { status: 200, headers: { 'Content-Type': 'application/json' } });
+        if (url.endsWith('/api/bootstrap')) return ok(mockBootstrap);
+        return ok({ ok: true });
+      };
+    </script>
+    <script type="module" src="/app.js"></script>
+  
+
+</body></html>

@@ -1,0 +1,70 @@
+{
+  "name": "tianji-wechat-local-bridge",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "src/desktop/main.js",
+  "description": "Local relay bridge between Qianxun reverse WebSocket and a cloud message processor.",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node src/index.js --config config/local.json",
+    "check": "node src/index.js --check --config config/example.config.json",
+    "test": "node --test test/*.test.js",
+    "start:cloud": "node src/cloud-platform/index.js --config config/cloud.local.json",
+    "check:cloud": "node src/cloud-platform/index.js --check --config config/cloud.example.json",
+    "cloud:ui:dev": "npm --prefix cloud-console-vue run dev",
+    "cloud:ui:build": "npm --prefix cloud-console-vue run build",
+    "agent:desktop": "electron .",
+    "dist:win": "electron-builder --win nsis",
+    "dist:win:dir": "electron-builder --win dir",
+    "dist:win:new": "electron-builder --win dir"
+  },
+  "build": {
+    "appId": "com.tianji.localagent",
+    "productName": "天迹 AI Local Agent",
+    "asar": true,
+    "directories": {
+      "buildResources": "build",
+      "output": "dist-v7"
+    },
+    "files": [
+      "package.json",
+      "src/**/*",
+      "public/**/*",
+      "config/**/*",
+      "data/**/*",
+      "!data/logs/**/*"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "artifactName": "${productName}-${version}-Setup-${arch}.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "perMachine": false,
+      "runAfterFinish": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "天迹 AI Local Agent",
+      "uninstallDisplayName": "天迹 AI Local Agent"
+    }
+  },
+  "dependencies": {
+    "ws": "^8.18.3",
+    "xml2js": "^0.6.2"
+  },
+  "devDependencies": {
+    "electron": "^35.0.0",
+    "electron-builder": "^24.13.3"
+  }
+}

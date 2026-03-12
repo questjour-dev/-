@@ -1,0 +1,109 @@
+<svg width="720" height="1480" viewBox="0 0 720 1480" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg2" x1="360" y1="0" x2="360" y2="1480" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F5F6F8"/>
+      <stop offset="1" stop-color="#EEF2F6"/>
+    </linearGradient>
+    <linearGradient id="tabActive" x1="0" y1="0" x2="0" y2="56" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#1E40AF"/>
+      <stop offset="1" stop-color="#2563EB"/>
+    </linearGradient>
+    <style>
+      .title { font: 700 30px 'Microsoft YaHei', 'PingFang SC', sans-serif; fill: #111827; }
+      .section { font: 700 22px 'Microsoft YaHei', 'PingFang SC', sans-serif; fill: #111827; }
+      .body { font: 500 14px 'Microsoft YaHei', 'PingFang SC', sans-serif; fill: #4B5563; }
+      .meta { font: 500 12px 'Microsoft YaHei', 'PingFang SC', sans-serif; fill: #9CA3AF; }
+      .label { font: 600 12px 'Microsoft YaHei', 'PingFang SC', sans-serif; fill: #6B7280; }
+      .value { font: 500 14px 'Microsoft YaHei', 'PingFang SC', sans-serif; fill: #111827; }
+      .pill { font: 700 11px 'Microsoft YaHei', 'PingFang SC', sans-serif; }
+      .tab { font: 700 13px 'Microsoft YaHei', 'PingFang SC', sans-serif; }
+      .btn { font: 700 14px 'Microsoft YaHei', 'PingFang SC', sans-serif; }
+    </style>
+  </defs>
+
+  <rect width="720" height="1480" fill="url(#bg2)"/>
+
+  <rect x="34" y="20" width="652" height="1440" rx="52" fill="#F7F8FA"/>
+  <rect x="34" y="20" width="652" height="1440" rx="52" stroke="#D7DEE8"/>
+
+  <text x="92" y="72" class="body" fill="#111827">9:41</text>
+  <rect x="585" y="54" width="72" height="28" rx="8" stroke="#111827" stroke-width="2"/>
+  <rect x="589" y="58" width="50" height="20" rx="4" fill="#111827"/>
+  <circle cx="548" cy="68" r="5" fill="#111827"/>
+  <circle cx="528" cy="68" r="5" fill="#111827"/>
+  <circle cx="508" cy="68" r="5" fill="#111827"/>
+
+  <path d="M94 122L68 148L94 174" stroke="#111827" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="270" y="158" class="title">系统配置</text>
+  <circle cx="614" cy="148" r="22" fill="#FFFFFF" stroke="#E5E7EB"/>
+  <path d="M614 136V160M602 148H626" stroke="#111827" stroke-width="3.5" stroke-linecap="round"/>
+
+  <rect x="58" y="202" width="604" height="64" rx="24" fill="#E9EDF3"/>
+  <rect x="66" y="210" width="138" height="48" rx="20" fill="url(#tabActive)"/>
+  <text x="116" y="241" class="tab" fill="#FFFFFF">平台接入</text>
+  <text x="248" y="241" class="tab" fill="#6B7280">AI 服务</text>
+  <text x="386" y="241" class="tab" fill="#6B7280">消息推送</text>
+  <text x="536" y="241" class="tab" fill="#6B7280">安全策略</text>
+
+  <rect x="58" y="286" width="604" height="156" rx="28" fill="#FFFFFF"/>
+  <rect x="58" y="286" width="604" height="156" rx="28" stroke="#E5E7EB"/>
+  <rect x="84" y="312" width="60" height="60" rx="18" fill="#DBEAFE"/>
+  <text x="102" y="351" class="section" fill="#2563EB">接</text>
+  <text x="162" y="338" class="section">微信公众号</text>
+  <text x="162" y="364" class="body">回调地址、AppID、Token 与域名校验</text>
+  <rect x="542" y="316" width="94" height="28" rx="14" fill="#FEF3C7"/>
+  <text x="570" y="335" class="pill" fill="#B45309">待校验</text>
+  <text x="84" y="406" class="meta">最近同步 2026-03-11 09:41</text>
+  <rect x="470" y="388" width="166" height="34" rx="17" fill="#EEF2FF"/>
+  <text x="514" y="410" class="pill" fill="#4338CA">1 项风险提醒</text>
+
+  <rect x="58" y="462" width="604" height="90" rx="24" fill="#FFF7E6"/>
+  <rect x="58" y="462" width="604" height="90" rx="24" stroke="#F5D38A"/>
+  <path d="M90 508L102 484L114 508H90Z" fill="#F59E0B"/>
+  <text x="130" y="496" class="section" font-size="18">校验提醒</text>
+  <text x="130" y="522" class="body" fill="#92400E">网页授权域名未生效，建议保存后重新校验。</text>
+
+  <rect x="58" y="572" width="604" height="510" rx="30" fill="#FFFFFF"/>
+  <rect x="58" y="572" width="604" height="510" rx="30" stroke="#E5E7EB"/>
+  <text x="84" y="614" class="section">基础参数</text>
+  <text x="84" y="640" class="meta">更像原生手机设置页，单列字段、信息优先、操作集中到底部。</text>
+
+  <text x="84" y="694" class="label">AppID</text>
+  <rect x="84" y="708" width="552" height="58" rx="18" fill="#F8FAFC" stroke="#E5E7EB"/>
+  <text x="106" y="745" class="value">wx1234567890abcdef</text>
+
+  <text x="84" y="806" class="label">AppSecret</text>
+  <rect x="84" y="820" width="552" height="58" rx="18" fill="#F8FAFC" stroke="#E5E7EB"/>
+  <text x="106" y="857" class="value">d81c5bf8••••••••</text>
+  <circle cx="598" cy="849" r="15" fill="#FFFFFF" stroke="#D1D5DB"/>
+  <path d="M590 849C593 843 603 843 606 849C603 855 593 855 590 849Z" stroke="#9CA3AF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="598" cy="849" r="4" fill="#9CA3AF"/>
+
+  <text x="84" y="918" class="label">Token</text>
+  <rect x="84" y="932" width="552" height="58" rx="18" fill="#F8FAFC" stroke="#E5E7EB"/>
+  <text x="106" y="969" class="value">cloud-console-token</text>
+
+  <text x="84" y="1030" class="label">回调地址</text>
+  <rect x="84" y="1044" width="552" height="58" rx="18" fill="#F8FAFC" stroke="#E5E7EB"/>
+  <text x="106" y="1081" class="value">https://api.demo.com/wechat/callback</text>
+
+  <line x1="84" y1="1138" x2="636" y2="1138" stroke="#EEF2F7"/>
+
+  <text x="84" y="1180" class="label">域名校验状态</text>
+  <text x="84" y="1206" class="value">3 / 4 已配置</text>
+  <text x="508" y="1206" class="body" fill="#F59E0B">待补齐</text>
+
+  <text x="84" y="1262" class="label">签名测试结果</text>
+  <text x="84" y="1288" class="value">最近一次成功</text>
+  <text x="480" y="1288" class="body" fill="#16A34A">420ms</text>
+
+  <rect x="58" y="1110" width="604" height="220" rx="30" stroke="#E5E7EB"/>
+
+  <rect x="58" y="1348" width="604" height="82" rx="28" fill="#F7F8FA" stroke="#E5E7EB"/>
+  <rect x="82" y="1364" width="176" height="50" rx="20" fill="#FFFFFF" stroke="#D1D5DB"/>
+  <text x="141" y="1396" class="btn" fill="#374151">重新校验</text>
+  <rect x="270" y="1364" width="176" height="50" rx="20" fill="#22C55E"/>
+  <text x="325" y="1396" class="btn" fill="#FFFFFF">发送测试</text>
+  <rect x="458" y="1364" width="180" height="50" rx="20" fill="#2563EB"/>
+  <text x="522" y="1396" class="btn" fill="#FFFFFF">保存配置</text>
+</svg>

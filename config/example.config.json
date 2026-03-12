@@ -1,0 +1,45 @@
+{
+  "bridgeId": "office-pc-01",
+  "logLevel": "info",
+  "log": {
+    "level": "info",
+    "dir": "./data/logs",
+    "maxFiles": 7,
+    "maxSize": 10485760
+  },
+  "controlPanel": {
+    "bindHost": "0.0.0.0",
+    "port": 8090,
+    "requestTimeoutMs": 30000
+  },
+  "cloudRelay": {
+    "url": "wss://example.com/relay/local-bridge",
+    "authToken": "replace-with-cloud-token",
+    "reconnectBaseMs": 1000,
+    "reconnectMaxMs": 30000,
+    "queueLimit": 1000,
+    "pingIntervalMs": 20000,
+    "rateLimitWindowMs": 10000,
+    "maxRequestsPerWindow": 100,
+    "messageCacheTtlMs": 60000,
+    "messageCacheMaxSize": 1000
+  },
+  "qianxun": {
+    "bindHost": "0.0.0.0",
+    "port": 8799,
+    "path": "/qxpro/reverse-ws",
+    "safekey": "replace-with-qianxun-safe-key",
+    "accountWxid": "",
+    "requestTimeoutMs": 15000,
+    "refreshGroupListOnLogin": true
+  },
+  "groupDirectory": {
+    "cacheFile": "./data/group-members.json",
+    "aliasFile": "./data/group-aliases.json",
+    "staleMs": 21600000
+  },
+  "printers": {
+    "enabled": true,
+    "refreshIntervalMs": 300000
+  }
+}

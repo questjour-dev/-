@@ -1,0 +1,59 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tianji Logistics Cloud Login</title>
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <div id="app">
+    <main class="tj-auth">
+      <section class="tj-auth-shell">
+        <div class="tj-auth-brand">
+          <div class="tj-auth-brand-top">
+            <span class="tj-auth-logo-wrap"><img class="tj-auth-logo" src="/assets/tianji-logistics-mark.svg" alt="Tianji Logistics"></span>
+            <div>
+              <div class="tj-eyebrow tj-eyebrow--light">Tianji Logistics</div>
+              <h1 class="tj-auth-title">Cloud Control Center</h1>
+            </div>
+          </div>
+          <p class="tj-auth-copy">统一管理信息模块、个人微信 Agent 接入、系统配置与云端运行状态。</p>
+          <div class="tj-auth-highlights">
+            <div class="tj-auth-highlight">
+              <div class="tj-auth-highlight-title">总览</div>
+              <div class="tj-auth-highlight-text">集中查看 Relay、信息模块和本地桥接节点的实时状态。</div>
+            </div>
+            <div class="tj-auth-highlight">
+              <div class="tj-auth-highlight-title">信息模块</div>
+              <div class="tj-auth-highlight-text">统一管理消息入口、指令路由和 DeepSeek 收敛模块。</div>
+            </div>
+            <div class="tj-auth-highlight">
+              <div class="tj-auth-highlight-title">系统配置</div>
+              <div class="tj-auth-highlight-text">集中维护公众号、飞书和企业微信群 Webhook 接入参数。</div>
+            </div>
+          </div>
+        </div>
+        <div class="tj-auth-form-panel">
+          <div class="tj-eyebrow">Sign In</div>
+          <h2 class="tj-auth-form-title">登录云端总控制面板</h2>
+          <p class="tj-auth-form-copy">使用管理员账号进入云端控制中心。默认示例账号为 admin@demo.com / admin。</p>
+          <form id="loginForm" class="tj-form-stack">
+            <div class="tj-field">
+              <label class="tj-label">管理员邮箱</label>
+              <input class="tj-input" name="email" type="email" value="admin@demo.com" required="">
+            </div>
+            <div class="tj-field">
+              <label class="tj-label">密码</label>
+              <input class="tj-input" name="password" type="password" placeholder="请输入管理员密码" required="">
+            </div>
+            <button class="tj-button tj-button--primary tj-button--block" type="submit">进入控制台</button>
+          </form>
+          
+        </div>
+      </section>
+    </main>
+  </div>
+    <script type="module" src="/app.js"></script>
+  
+
+</body></html>

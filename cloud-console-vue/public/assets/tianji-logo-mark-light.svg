@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" fill="none">
+  <g transform="translate(0 16)">
+    <path
+      d="M22 42C31 19 84 12 147 34"
+      stroke="#F8FAFC"
+      stroke-width="14"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    />
+    <path
+      d="M53 64C73 52 99 50 121 59C130 63 136 70 138 79"
+      stroke="#F8FAFC"
+      stroke-width="14"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    />
+    <path
+      d="M12 88C29 75 47 61 69 53C80 49 91 50 102 54"
+      stroke="#F8FAFC"
+      stroke-width="14"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    />
+    <path
+      d="M10 89C25 100 48 109 73 113C61 107 50 98 43 88C35 78 39 67 52 58C70 47 97 44 120 52C144 60 156 80 149 99C146 107 140 114 132 120"
+      stroke="#F8FAFC"
+      stroke-width="14"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    />
+  </g>
+</svg>

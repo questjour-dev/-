@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>天迹</title>
+    <link rel="stylesheet" href="/agent.css" />
+    <script src="/agent.js" defer></script>
+  </head>
+  <body>
+    <div class="app-container">
+      <!-- 顶部：品牌区 + 状态栏 -->
+      <header class="header">
+        <div class="header__brand">
+          <div class="header__info">
+            <span class="header__label">桥接 ID</span>
+            <span id="bridgeIdValue" class="header__value">-</span>
+          </div>
+        </div>
+        <div class="header__status">
+          <div class="status-item">
+            <span class="status-item__label">运行</span>
+            <span id="runtimeDurationValue" class="status-item__value">-</span>
+          </div>
+          <div class="status-badge" id="agentStatusBadge">
+            <span class="status-dot status-dot--neutral"></span>
+            <span>加载中</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- 主体内容：左右两栏 -->
+      <main class="main-content">
+        <!-- 左侧：个人微信 -->
+        <section class="panel">
+          <div class="panel__header">
+            <span class="panel__title">个人微信</span>
+            <span id="qianxunStatusBadge" class="status-pill status-pill--neutral">加载中</span>
+          </div>
+
+          <div class="panel__body">
+            <div class="form-group">
+              <label class="form-label">反向地址</label>
+              <div class="form-row">
+                <input id="qianxunListenInput" class="text-input" type="text" readonly />
+                <button id="copyQianxunBtn" class="btn btn--ghost" type="button">复制</button>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">微信 ID</label>
+              <div class="form-row">
+                <input
+                  id="qianxunAccountWxidInput"
+                  name="qianxunAccountWxid"
+                  class="text-input"
+                  type="text"
+                  placeholder="wxid_xxxxxxx"
+                  autocomplete="off"
+                  spellcheck="false"
+                />
+                <button class="btn btn--primary" type="button">保存</button>
+              </div>
+            </div>
+
+            <div class="log-box">
+              <pre id="qianxunLogContent" class="log-box__content"></pre>
+            </div>
+
+            <div class="info-row">
+              <span class="info-label">连接</span>
+              <strong id="qianxunDurationValue">-</strong>
+            </div>
+          </div>
+        </section>
+
+        <!-- 右侧：云服务器 -->
+        <section class="panel">
+          <div class="panel__header">
+            <span class="panel__title">云服务器</span>
+            <span id="cloudStatusBadge" class="status-pill status-pill--neutral">加载中</span>
+          </div>
+
+          <div class="panel__body">
+            <div class="form-group">
+              <label class="form-label">服务器地址</label>
+              <div class="form-row">
+                <input
+                  id="cloudUrlInput"
+                  name="cloudUrl"
+                  class="text-input"
+                  type="text"
+                  placeholder="ws://host:9081/relay/local-bridge"
+                  autocomplete="off"
+                  spellcheck="false"
+                />
+                <button id="copyCloudUrlBtn" class="btn btn--ghost" type="button">复制</button>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Token</label>
+              <div class="form-row">
+                <input
+                  id="cloudTokenInput"
+                  name="cloudToken"
+                  class="text-input"
+                  type="password"
+                  placeholder="留空保持当前"
+                  autocomplete="off"
+                  spellcheck="false"
+                />
+                <button class="btn btn--primary" type="button">保存</button>
+              </div>
+            </div>
+
+            <div class="log-box">
+              <pre id="cloudLogContent" class="log-box__content"></pre>
+            </div>
+
+            <div class="info-row">
+              <span class="info-label">连接</span>
+              <strong id="cloudDurationValue">-</strong>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </body>
+</html>

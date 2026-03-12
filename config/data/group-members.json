@@ -1,0 +1,58 @@
+{
+  "updatedAt": "2026-03-08T02:55:34.734Z",
+  "groups": {
+    "57182816184@chatroom": {
+      "groupWxid": "57182816184@chatroom",
+      "accountWxid": "wxid_x7lcjwkb1w4x21",
+      "groupName": "黄石仓配协调 - 多多",
+      "updatedAt": null,
+      "members": {}
+    },
+    "43407644657@chatroom": {
+      "groupWxid": "43407644657@chatroom",
+      "accountWxid": "wxid_x7lcjwkb1w4x21",
+      "groupName": "黄州仓配协调 - 京东",
+      "updatedAt": null,
+      "members": {}
+    },
+    "34564597688@chatroom": {
+      "groupWxid": "34564597688@chatroom",
+      "accountWxid": "wxid_x7lcjwkb1w4x21",
+      "groupName": "黄州天迹协调 【工单】",
+      "updatedAt": null,
+      "members": {}
+    },
+    "57122308333@chatroom": {
+      "groupWxid": "57122308333@chatroom",
+      "accountWxid": "wxid_x7lcjwkb1w4x21",
+      "groupName": "测试测试",
+      "updatedAt": "2026-03-08T02:55:34.734Z",
+      "members": {
+        "M-415000": {
+          "wxid": "M-415000",
+          "groupNick": "\\u2B50",
+          "profileNick": "\\u2B50",
+          "avatarMinUrl": "https://wx.qlogo.cn/mmhead/ver_1/JrJaRXCcTv4bakEDW9VO2QARgYjoveib3qmm6hN6EWJnmooyicRvOA4FfntiacGl8HC03On70OjjBaicdQ42MLszFfughk0PcafZUGPvolBc3Giay9BaUZicKlBHp0RWNnomibe/0",
+          "avatarMaxUrl": "https://wx.qlogo.cn/mmhead/ver_1/JrJaRXCcTv4bakEDW9VO2QARgYjoveib3qmm6hN6EWJnmooyicRvOA4FfntiacGl8HC03On70OjjBaicdQ42MLszFfughk0PcafZUGPvolBc3Giay9BaUZicKlBHp0RWNnomibe/132",
+          "updatedAt": "2026-03-08T02:55:34.719Z"
+        },
+        "wxid_l3pbg8acvwvp22": {
+          "wxid": "wxid_l3pbg8acvwvp22",
+          "groupNick": "陈乔波",
+          "profileNick": "陈乔波",
+          "avatarMinUrl": "https://wx.qlogo.cn/mmhead/ver_1/MbRH1769uIgzOoricib4Wu6ubM0d80Opliab6OhbxFckZeLxgr93FhLTIBlx7jDX4gibp5OYEYhONEsJWpOmBXgvX5UdloLhJliawdppnxCOfL0zDvPhravVAQWy9u22YorsT/0",
+          "avatarMaxUrl": "https://wx.qlogo.cn/mmhead/ver_1/MbRH1769uIgzOoricib4Wu6ubM0d80Opliab6OhbxFckZeLxgr93FhLTIBlx7jDX4gibp5OYEYhONEsJWpOmBXgvX5UdloLhJliawdppnxCOfL0zDvPhravVAQWy9u22YorsT/132",
+          "updatedAt": "2026-03-08T02:55:34.726Z"
+        },
+        "wxid_x7lcjwkb1w4x21": {
+          "wxid": "wxid_x7lcjwkb1w4x21",
+          "groupNick": "天迹",
+          "profileNick": "天迹",
+          "avatarMinUrl": "https://wx.qlogo.cn/mmhead/ver_1/5exBBTIdY0IuliaL4NMd87gFwQ8ET07UDbDXlGC9jeKiaQZmzC1pmgOrZwz9YFrafZLjUQbucGJyFFbYacWibjuv5zaDUGGpuQT6DX07WavZUXnMwG33GaTPD4QMmpBdlib6/0",
+          "avatarMaxUrl": "https://wx.qlogo.cn/mmhead/ver_1/5exBBTIdY0IuliaL4NMd87gFwQ8ET07UDbDXlGC9jeKiaQZmzC1pmgOrZwz9YFrafZLjUQbucGJyFFbYacWibjuv5zaDUGGpuQT6DX07WavZUXnMwG33GaTPD4QMmpBdlib6/132",
+          "updatedAt": "2026-03-08T02:55:34.734Z"
+        }
+      }
+    }
+  }
+}

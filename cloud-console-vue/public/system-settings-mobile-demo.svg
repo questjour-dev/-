@@ -1,0 +1,119 @@
+<svg width="720" height="1480" viewBox="0 0 720 1480" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg" x1="360" y1="0" x2="360" y2="1480" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#EEF3F9"/>
+      <stop offset="1" stop-color="#F7F9FC"/>
+    </linearGradient>
+    <linearGradient id="hero" x1="360" y1="184" x2="360" y2="404" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F8FBFF"/>
+      <stop offset="1" stop-color="#EEF5FF"/>
+    </linearGradient>
+    <style>
+      .title { font: 700 28px 'Microsoft YaHei', 'PingFang SC', sans-serif; fill: #0F172A; }
+      .section { font: 700 22px 'Microsoft YaHei', 'PingFang SC', sans-serif; fill: #0F172A; }
+      .subtle { font: 500 13px 'Microsoft YaHei', 'PingFang SC', sans-serif; fill: #64748B; }
+      .eyebrow { font: 700 11px 'Microsoft YaHei', 'PingFang SC', sans-serif; letter-spacing: 2px; fill: #94A3B8; }
+      .cardTitle { font: 700 17px 'Microsoft YaHei', 'PingFang SC', sans-serif; fill: #0F172A; }
+      .cardText { font: 500 13px 'Microsoft YaHei', 'PingFang SC', sans-serif; fill: #475569; }
+      .fieldLabel { font: 600 12px 'Microsoft YaHei', 'PingFang SC', sans-serif; fill: #64748B; }
+      .fieldValue { font: 500 13px 'Microsoft YaHei', 'PingFang SC', sans-serif; fill: #0F172A; }
+      .pill { font: 700 11px 'Microsoft YaHei', 'PingFang SC', sans-serif; }
+      .metricLabel { font: 700 10px 'Microsoft YaHei', 'PingFang SC', sans-serif; letter-spacing: 1.2px; fill: #94A3B8; }
+      .metricValue { font: 700 18px 'Microsoft YaHei', 'PingFang SC', sans-serif; fill: #0F172A; }
+      .btn { font: 700 12px 'Microsoft YaHei', 'PingFang SC', sans-serif; }
+    </style>
+  </defs>
+
+  <rect width="720" height="1480" fill="url(#bg)"/>
+
+  <rect x="28" y="28" width="664" height="1424" rx="46" fill="#FFFFFF"/>
+  <rect x="28" y="28" width="664" height="1424" rx="46" stroke="#DDE6F0"/>
+
+  <text x="90" y="76" class="subtle" fill="#0F172A">9:41</text>
+  <rect x="584" y="56" width="70" height="26" rx="8" stroke="#0F172A" stroke-width="2"/>
+  <rect x="588" y="60" width="50" height="18" rx="4" fill="#0F172A"/>
+  <circle cx="548" cy="69" r="5" fill="#0F172A"/>
+  <circle cx="528" cy="69" r="5" fill="#0F172A"/>
+  <circle cx="508" cy="69" r="5" fill="#0F172A"/>
+
+  <path d="M82 122L58 146L82 170" stroke="#0F172A" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="292" y="156" class="title">系统配置</text>
+  <line x1="52" y1="194" x2="668" y2="194" stroke="#E2E8F0"/>
+
+  <rect x="52" y="220" width="616" height="220" rx="28" fill="url(#hero)" stroke="#DCE7F4"/>
+  <text x="78" y="254" class="eyebrow">WORKSPACE STATUS</text>
+  <text x="78" y="286" class="title">配置概览</text>
+  <text x="78" y="314" class="subtle">基于当前程序风格的移动工作台，强调分组、状态和操作入口。</text>
+
+  <rect x="78" y="336" width="110" height="30" rx="15" fill="#DCFCE7"/>
+  <text x="112" y="356" class="pill" fill="#166534">已连接</text>
+  <rect x="198" y="336" width="118" height="30" rx="15" fill="#DBEAFE"/>
+  <text x="229" y="356" class="pill" fill="#1D4ED8">4 个分组</text>
+  <rect x="326" y="336" width="126" height="30" rx="15" fill="#FEF3C7"/>
+  <text x="360" y="356" class="pill" fill="#B45309">2 项待校验</text>
+
+  <rect x="486" y="246" width="146" height="168" rx="24" fill="#FFFFFF" stroke="#DBE8F7"/>
+  <text x="510" y="274" class="metricLabel">配置完成度</text>
+  <text x="510" y="320" class="metricValue" font-size="34">75%</text>
+  <text x="510" y="346" class="subtle">安全域名与签名仍需补齐</text>
+
+  <rect x="52" y="466" width="616" height="150" rx="26" fill="#FFFFFF" stroke="#E2E8F0"/>
+  <rect x="76" y="492" width="52" height="52" rx="16" fill="#DBEAFE"/>
+  <text x="92" y="525" class="cardTitle" fill="#2563EB">接</text>
+  <text x="146" y="518" class="cardTitle">平台接入</text>
+  <text x="146" y="542" class="subtle">公众号、回调地址、Token 与安全域名</text>
+  <rect x="532" y="494" width="88" height="28" rx="14" fill="#FEF3C7"/>
+  <text x="560" y="513" class="pill" fill="#B45309">待校验</text>
+  <rect x="76" y="564" width="568" height="1" fill="#E2E8F0"/>
+  <text x="76" y="594" class="cardText">3/4 个域名已配置，网页授权域名仍待确认。</text>
+  <path d="M620 592L636 608L620 624" stroke="#94A3B8" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <rect x="52" y="636" width="616" height="150" rx="26" fill="#FFFFFF" stroke="#E2E8F0"/>
+  <rect x="76" y="662" width="52" height="52" rx="16" fill="#DCFCE7"/>
+  <text x="90" y="695" class="cardTitle" fill="#16A34A">AI</text>
+  <text x="146" y="688" class="cardTitle">DeepSeek</text>
+  <text x="146" y="712" class="subtle">API Key、模型、Base URL 与连接测试</text>
+  <rect x="548" y="664" width="72" height="28" rx="14" fill="#DCFCE7"/>
+  <text x="570" y="683" class="pill" fill="#166534">已连通</text>
+  <rect x="76" y="734" width="568" height="1" fill="#E2E8F0"/>
+  <text x="76" y="764" class="cardText">最近一次测试成功，平均延迟 420ms。</text>
+  <path d="M620 762L636 778L620 794" stroke="#94A3B8" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <rect x="52" y="806" width="616" height="150" rx="26" fill="#FFFFFF" stroke="#E2E8F0"/>
+  <rect x="76" y="832" width="52" height="52" rx="16" fill="#EDE9FE"/>
+  <text x="88" y="865" class="cardTitle" fill="#7C3AED">推</text>
+  <text x="146" y="858" class="cardTitle">消息推送</text>
+  <text x="146" y="882" class="subtle">企微 Webhook、飞书机器人、测试消息</text>
+  <rect x="548" y="834" width="72" height="28" rx="14" fill="#DBEAFE"/>
+  <text x="570" y="853" class="pill" fill="#1D4ED8">正常</text>
+  <rect x="76" y="904" width="568" height="1" fill="#E2E8F0"/>
+  <text x="76" y="934" class="cardText">消息模板与推送频道均已接入，可直接发送测试。</text>
+  <path d="M620 932L636 948L620 964" stroke="#94A3B8" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <rect x="52" y="976" width="616" height="264" rx="26" fill="#FFFFFF" stroke="#E2E8F0"/>
+  <text x="78" y="1012" class="eyebrow">DETAIL CARD</text>
+  <text x="78" y="1042" class="section">当前分组详情</text>
+  <text x="78" y="1068" class="subtle">点进分组后，手机端就进入这种单卡片详情编辑区。</text>
+
+  <text x="78" y="1110" class="fieldLabel">AppID</text>
+  <rect x="78" y="1122" width="260" height="44" rx="14" fill="#F8FAFC" stroke="#D9E2EC"/>
+  <text x="94" y="1150" class="fieldValue">wx1234567890abcdef</text>
+
+  <text x="356" y="1110" class="fieldLabel">Token</text>
+  <rect x="356" y="1122" width="288" height="44" rx="14" fill="#F8FAFC" stroke="#D9E2EC"/>
+  <text x="372" y="1150" class="fieldValue">cloud-console-token</text>
+
+  <text x="78" y="1192" class="fieldLabel">回调地址</text>
+  <rect x="78" y="1204" width="566" height="44" rx="14" fill="#F8FAFC" stroke="#D9E2EC"/>
+  <text x="94" y="1232" class="fieldValue">https://api.demo.com/wechat/callback</text>
+
+  <rect x="78" y="1272" width="118" height="42" rx="16" fill="#22C55E"/>
+  <text x="112" y="1299" class="btn" fill="#FFFFFF">发送测试</text>
+  <rect x="212" y="1272" width="124" height="42" rx="16" fill="#FFFFFF" stroke="#D9E2EC"/>
+  <text x="248" y="1299" class="btn" fill="#334155">重新校验</text>
+
+  <rect x="352" y="1270" width="292" height="46" rx="16" fill="#FFF7E6" stroke="#F5D38A"/>
+  <text x="370" y="1298" class="cardText" fill="#B45309">建议保存后立即验证网页授权域名</text>
+
+  <rect x="274" y="1400" width="172" height="10" rx="5" fill="#0F172A"/>
+</svg>

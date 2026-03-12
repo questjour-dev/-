@@ -1,0 +1,105 @@
+{
+  "platformId": "tianji-cloud-01",
+  "logLevel": "info",
+  "log": {
+    "level": "info",
+    "dir": "./data/logs",
+    "maxFiles": 7,
+    "maxSize": 10485760
+  },
+  "http": {
+    "bindHost": "0.0.0.0",
+    "port": 9080,
+    "sessionTtlMs": 86400000
+  },
+  "auth": {
+    "adminEmail": "admin@demo.com",
+    "adminPassword": "admin"
+  },
+  "relay": {
+    "bindHost": "0.0.0.0",
+    "port": 9081,
+    "path": "/relay/local-bridge",
+    "publicUrl": "ws://127.0.0.1:9081/relay/local-bridge",
+    "sharedToken": "replace-with-cloud-token",
+    "pingIntervalMs": 20000,
+    "allowUnknownBridges": true,
+    "knownBridges": [
+      {
+        "bridgeId": "office-pc-01",
+        "title": "办公电脑",
+        "scope": "个人微信 / 主工作群"
+      }
+    ]
+  },
+  "channels": {
+    "personalWechat": {
+      "enabled": true,
+      "accessMode": "local_agent",
+      "note": "通过本地 Agent + 千寻反向 WebSocket 接入"
+    },
+    "enterpriseWechat": {
+      "enabled": false,
+      "corpId": "",
+      "agentId": "",
+      "secret": "",
+      "token": "",
+      "encodingAesKey": ""
+    },
+    "officialAccount": {
+      "enabled": false,
+      "appId": "",
+      "appSecret": "",
+      "token": "",
+      "encodingAesKey": ""
+    }
+  },
+  "ai": {
+    "provider": "deepseek",
+    "baseUrl": "https://api.deepseek.com",
+    "apiKey": "replace-with-deepseek-key",
+    "model": "deepseek-chat",
+    "systemPrompt": "你是天迹 AI 信息模块的意图整理助手，职责是把自然语言对话整理成标准指令。"
+  },
+  "integrations": {
+    "feishu": {
+      "enabled": false,
+      "appId": "",
+      "appSecret": "",
+      "webhookUrl": ""
+    },
+    "wecomGroupWebhook": {
+      "enabled": false,
+      "webhookUrl": "",
+      "secret": "",
+      "mentionAll": false,
+      "keyword": ""
+    }
+  },
+  "modules": [
+    {
+      "id": "message-center",
+      "title": "信息模块",
+      "routeKey": "message.center",
+      "enabled": true,
+      "timeoutMs": 15000,
+      "summary": "统一入口、协议判断、路由和回复编排"
+    },
+    {
+      "id": "command-router",
+      "title": "指令路由",
+      "routeKey": "router.command",
+      "enabled": true,
+      "timeoutMs": 8000,
+      "summary": "标准指令校验、路由和执行分发"
+    },
+    {
+      "id": "deepseek-dialog",
+      "title": "DeepSeek 对话收敛",
+      "routeKey": "ai.deepseek",
+      "enabled": true,
+      "timeoutMs": 30000,
+      "summary": "自然语言多轮追问与标准指令整理"
+    }
+  ]
+}

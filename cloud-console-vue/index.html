@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <title>天迹云端控制面板</title>
+  </head>
+  <body>
+    <div id="app"></div>
+    <script>
+      // 微信内置浏览器：隐藏底部「上一页」「下一页」导航栏
+      function hideWechatToolbar() {
+        if (typeof WeixinJSBridge !== 'undefined') {
+          try {
+            WeixinJSBridge.call('hideToolbar');
+            WeixinJSBridge.call('hideOptionMenu');
+          } catch(e) {}
+        }
+      }
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', hideWechatToolbar);
+      } else {
+        hideWechatToolbar();
+      }
+      document.addEventListener('WeixinJSBridgeReady', hideWechatToolbar);
+
+      // iOS 微信：防止产生历史记录
+      (function() {
+        if (!window.history || !window.history.replaceState) return;
+
+        // 页面加载后立即替换历史
+        window.history.replaceState({tianji: 1}, document.title, window.location.href);
+
+        // 劫持 pushState，不产生新历史
+        const originalPushState = window.history.pushState;
+        window.history.pushState = function() {
+          originalPushState.apply(this, arguments);
+          hideWechatToolbar();
+        };
+
+        // 处理 popstate
+        window.addEventListener('popstate', function() {
+          window.history.replaceState({tianji: 1}, document.title, window.location.href);
+          hideWechatToolbar();
+        });
+
+        // 监听 vue-router 路由变化
+        if (typeof window.__VUE_ROUTER__ !== 'undefined') {
+          window.__VUE_ROUTER__.afterEach(function() {
+            window.history.replaceState({tianji: 1}, document.title, window.location.href);
+            hideWechatToolbar();
+          });
+        }
+      })();
+    </script>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

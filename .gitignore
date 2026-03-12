@@ -1,0 +1,14 @@
+node_modules/
+data/*.json
+!data/.gitkeep
+config/local.json
+config/cloud.local.json
+
+# 构建与临时
+dist/
+dist-*/
+cloud-public/
+*.log
+.codex-artifacts/
+tmp-*
+

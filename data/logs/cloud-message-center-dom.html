@@ -1,0 +1,371 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tianji Logistics Cloud Console</title>
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <div id="app">
+    <div class="tj-app">
+      
+    <aside class="tj-aside">
+      <div class="tj-aside-inner">
+        <div class="tj-aside-brand">
+          <img class="tj-aside-logo" src="/assets/tianji-logistics-mark.svg" alt="Tianji Logistics">
+          <div>
+            <div class="tj-aside-brand-title">Tianji Logistics</div>
+            <div class="tj-aside-brand-subtitle">Cloud Console</div>
+          </div>
+        </div>
+        <div class="tj-aside-section">控制台</div>
+        <nav class="tj-nav">
+      <a href="#overview" class="tj-nav-link " data-nav="overview">
+        <span class="tj-icon tj-icon--overview"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12.5 12 4l9 8.5"></path><path d="M6 10.5V20h12v-9.5"></path><path d="M10 20v-5h4v5"></path></svg></span>
+        <span>总览</span>
+      </a>
+    
+      <a href="#message-center" class="tj-nav-link is-active" data-nav="message-center">
+        <span class="tj-icon tj-icon--message"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h14a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H11l-4 4v-4H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z"></path></svg></span>
+        <span>信息模块</span>
+      </a>
+    
+      <a href="#agents" class="tj-nav-link " data-nav="agents">
+        <span class="tj-icon tj-icon--agent"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16"></path><path d="M7 3.5v6"></path><path d="M17 3.5v6"></path><rect x="4" y="8" width="16" height="12" rx="2"></rect></svg></span>
+        <span>Agent管理</span>
+      </a>
+    </nav>
+        <div class="tj-aside-footer">
+          <a href="#settings" class="tj-nav-link " data-nav="settings">
+            <span class="tj-icon tj-icon--settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v2.5"></path><path d="M12 18.5V21"></path><path d="M3 12h2.5"></path><path d="M18.5 12H21"></path><path d="m5.8 5.8 1.8 1.8"></path><path d="m16.4 16.4 1.8 1.8"></path><path d="m18.2 5.8-1.8 1.8"></path><path d="m7.6 16.4-1.8 1.8"></path><circle cx="12" cy="12" r="3.4"></circle></svg></span>
+            <span>系统配置</span>
+          </a>
+        </div>
+      </div>
+    </aside>
+  
+      <div class="tj-main">
+        
+    <header class="tj-header">
+      <div class="tj-header-meta">
+        <div class="tj-eyebrow">Cloud Platform</div>
+        <div class="tj-header-platform">tianji-cloud-01</div>
+      </div>
+      <div class="tj-header-actions">
+        <span class="tj-badge tj-badge--success">运行中</span>
+        <div class="tj-header-user">
+          <span class="tj-header-user-dot"></span>
+          <span>admin@demo.com</span>
+        </div>
+        <button class="tj-button tj-button--ghost" type="button" data-action="logout">
+          <span class="tj-icon tj-icon--logout"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 16.5 20 12l-5-4.5"></path><path d="M20 12H9"></path><path d="M10 4H5a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1h5"></path></svg></span>
+          <span>退出登录</span>
+        </button>
+      </div>
+    </header>
+  
+        <main class="tj-content">
+          
+    <section class="tj-page-hero">
+      <div class="tj-page-hero-main">
+        <div class="tj-eyebrow">Tianji Cloud</div>
+        <h1 class="tj-page-title">信息模块</h1>
+        <p class="tj-page-description">集中维护消息入口、指令路由、AI 收敛与信息回复的核心模块参数。</p>
+      </div>
+      <div class="tj-page-badges"><span class="tj-badge tj-badge--success">3/3 个模块启用</span><span class="tj-badge tj-badge--info">AI deepseek</span><span class="tj-badge tj-badge--neutral">最长超时 30000 ms</span></div>
+      
+    </section>
+  
+          
+    <div class="tj-page-stack">
+      <section class="tj-grid tj-grid--sidebar">
+        
+    <section class="tj-card ">
+      <div class="tj-card-head"><div><h3 class="tj-card-title">模块配置</h3><div class="tj-card-subtitle">维护信息模块、指令路由与 AI 收敛模块的核心参数。</div></div><div class="tj-card-actions">
+            <button class="tj-button tj-button--secondary" type="button" data-action="add-module-row">
+              <span class="tj-icon tj-icon--plus"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14"></path><path d="M5 12h14"></path></svg></span>
+              <span>新增模块</span>
+            </button>
+          </div></div>
+      <div class="tj-card-body">
+            <form id="modulesForm" class="tj-stack">
+              
+    <section class="tj-editor" data-module-row="0">
+      <div class="tj-editor-head">
+        <div>
+          <div class="tj-editor-title">��Ϣģ��</div>
+          <div class="tj-editor-subtitle">模块 ID：message-center</div>
+        </div>
+        <button class="tj-button tj-button--ghost" type="button" data-action="remove-module-row" data-index="0">
+          <span class="tj-icon tj-icon--delete"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16"></path><path d="M9 7V4h6v3"></path><path d="M8 7l1 12h6l1-12"></path></svg></span>
+          <span>删除</span>
+        </button>
+      </div>
+      <div class="tj-form-grid tj-form-grid--three">
+        <div class="tj-field">
+          <label class="tj-label">模块 ID</label>
+          <input class="tj-input" name="id" value="message-center">
+        </div>
+        <div class="tj-field">
+          <label class="tj-label">模块标题</label>
+          <input class="tj-input" name="title" value="��Ϣģ��">
+        </div>
+        <div class="tj-field">
+          <label class="tj-label">路由键</label>
+          <input class="tj-input" name="routeKey" value="message.center">
+        </div>
+      </div>
+      <div class="tj-form-grid tj-form-grid--two">
+        <div class="tj-field">
+          <label class="tj-label">启用状态</label>
+          <select class="tj-select" name="enabled">
+            <option value="true" selected="">启用</option>
+            <option value="false">停用</option>
+          </select>
+        </div>
+        <div class="tj-field">
+          <label class="tj-label">超时毫秒</label>
+          <input class="tj-input" name="timeoutMs" type="number" min="100" value="15000">
+        </div>
+      </div>
+      <div class="tj-field">
+        <label class="tj-label">模块摘要</label>
+        <textarea class="tj-textarea" rows="4" name="summary">ͳһ��ڡ�Э���жϡ�·�ɺͻظ�����</textarea>
+      </div>
+    </section>
+  
+    <section class="tj-editor" data-module-row="1">
+      <div class="tj-editor-head">
+        <div>
+          <div class="tj-editor-title">ָ��·��</div>
+          <div class="tj-editor-subtitle">模块 ID：command-router</div>
+        </div>
+        <button class="tj-button tj-button--ghost" type="button" data-action="remove-module-row" data-index="1">
+          <span class="tj-icon tj-icon--delete"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16"></path><path d="M9 7V4h6v3"></path><path d="M8 7l1 12h6l1-12"></path></svg></span>
+          <span>删除</span>
+        </button>
+      </div>
+      <div class="tj-form-grid tj-form-grid--three">
+        <div class="tj-field">
+          <label class="tj-label">模块 ID</label>
+          <input class="tj-input" name="id" value="command-router">
+        </div>
+        <div class="tj-field">
+          <label class="tj-label">模块标题</label>
+          <input class="tj-input" name="title" value="ָ��·��">
+        </div>
+        <div class="tj-field">
+          <label class="tj-label">路由键</label>
+          <input class="tj-input" name="routeKey" value="router.command">
+        </div>
+      </div>
+      <div class="tj-form-grid tj-form-grid--two">
+        <div class="tj-field">
+          <label class="tj-label">启用状态</label>
+          <select class="tj-select" name="enabled">
+            <option value="true" selected="">启用</option>
+            <option value="false">停用</option>
+          </select>
+        </div>
+        <div class="tj-field">
+          <label class="tj-label">超时毫秒</label>
+          <input class="tj-input" name="timeoutMs" type="number" min="100" value="8000">
+        </div>
+      </div>
+      <div class="tj-field">
+        <label class="tj-label">模块摘要</label>
+        <textarea class="tj-textarea" rows="4" name="summary">��׼ָ��У�顢·�ɺ�ִ�зַ�</textarea>
+      </div>
+    </section>
+  
+    <section class="tj-editor" data-module-row="2">
+      <div class="tj-editor-head">
+        <div>
+          <div class="tj-editor-title">DeepSeek �Ի�����</div>
+          <div class="tj-editor-subtitle">模块 ID：deepseek-dialog</div>
+        </div>
+        <button class="tj-button tj-button--ghost" type="button" data-action="remove-module-row" data-index="2">
+          <span class="tj-icon tj-icon--delete"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16"></path><path d="M9 7V4h6v3"></path><path d="M8 7l1 12h6l1-12"></path></svg></span>
+          <span>删除</span>
+        </button>
+      </div>
+      <div class="tj-form-grid tj-form-grid--three">
+        <div class="tj-field">
+          <label class="tj-label">模块 ID</label>
+          <input class="tj-input" name="id" value="deepseek-dialog">
+        </div>
+        <div class="tj-field">
+          <label class="tj-label">模块标题</label>
+          <input class="tj-input" name="title" value="DeepSeek �Ի�����">
+        </div>
+        <div class="tj-field">
+          <label class="tj-label">路由键</label>
+          <input class="tj-input" name="routeKey" value="ai.deepseek">
+        </div>
+      </div>
+      <div class="tj-form-grid tj-form-grid--two">
+        <div class="tj-field">
+          <label class="tj-label">启用状态</label>
+          <select class="tj-select" name="enabled">
+            <option value="true" selected="">启用</option>
+            <option value="false">停用</option>
+          </select>
+        </div>
+        <div class="tj-field">
+          <label class="tj-label">超时毫秒</label>
+          <input class="tj-input" name="timeoutMs" type="number" min="100" value="30000">
+        </div>
+      </div>
+      <div class="tj-field">
+        <label class="tj-label">模块摘要</label>
+        <textarea class="tj-textarea" rows="4" name="summary">��Ȼ���Զ���׷�����׼ָ������</textarea>
+      </div>
+    </section>
+  
+              <div class="tj-form-actions">
+                <button class="tj-button tj-button--primary" type="submit">保存模块配置</button>
+              </div>
+            </form>
+          </div>
+    </section>
+  
+        <div class="tj-stack">
+          
+    <section class="tj-card ">
+      <div class="tj-card-head"><div><h3 class="tj-card-title">执行流程</h3><div class="tj-card-subtitle">信息模块遵循固定的标准协议流转。</div></div></div>
+      <div class="tj-card-body">
+              <ol class="tj-step-list">
+                <li><span>1</span><div><strong>接收消息</strong><p>所有渠道消息先进入信息模块统一整理。</p></div></li>
+                <li><span>2</span><div><strong>协议判断</strong><p>命中标准指令则直接进入指令路由模块。</p></div></li>
+                <li><span>3</span><div><strong>AI 收敛</strong><p>非标准指令时由 DeepSeek 多轮补参，再生成标准指令。</p></div></li>
+                <li><span>4</span><div><strong>统一回复</strong><p>业务结果回到信息模块，由它统一组织回复内容。</p></div></li>
+              </ol>
+            </div>
+    </section>
+  
+          
+    <section class="tj-card ">
+      <div class="tj-card-head"><div><h3 class="tj-card-title">运行摘要</h3><div class="tj-card-subtitle">便于快速判断当前模块是否处于正常工作状态。</div></div></div>
+      <div class="tj-card-body">
+              <div class="tj-stack">
+                <div class="tj-info-block">
+                  <div class="tj-info-title">启用模块</div>
+                  <div class="tj-info-text">3 / 3 个模块已启用</div>
+                </div>
+                <div class="tj-info-block">
+                  <div class="tj-info-title">AI Provider</div>
+                  <div class="tj-info-text">deepseek</div>
+                </div>
+                <div class="tj-info-block">
+                  <div class="tj-info-title">默认模型</div>
+                  <div class="tj-info-text">deepseek-chat</div>
+                </div>
+              </div>
+            </div>
+    </section>
+  
+        </div>
+      </section>
+    </div>
+  
+        </main>
+      </div>
+    </div>
+  </div>
+    <script>
+      const params = new URLSearchParams(window.location.search);
+      const view = params.get('view') || 'overview';
+      window.location.hash = view;
+
+      const mockBootstrap = {
+        authenticated: true,
+        user: { email: 'admin@demo.com' },
+        loginHint: { email: 'admin@demo.com' },
+        dashboard: {
+          status: 'running',
+          platformId: 'tianji-cloud-01',
+          startedAt: new Date(Date.now() - 1000 * 60 * 93).toISOString(),
+          relay: { publicUrl: 'wss://cloud.tianji.ai/relay/local-bridge' },
+          stats: {
+            connectedAgents: 3,
+            registeredAgents: 5,
+            eventsReceived: 1248,
+            commandsIssued: 72
+          }
+        },
+        config: {
+          relay: {
+            bindHost: '0.0.0.0',
+            port: 9081,
+            path: '/relay/local-bridge',
+            publicUrl: 'wss://cloud.tianji.ai/relay/local-bridge',
+            sharedToken: 'cloud-token-demo',
+            pingIntervalMs: 20000,
+            allowUnknownBridges: false,
+            knownBridges: [
+              { bridgeId: 'office-pc-01', title: '����ҵ��һ��', scope: '����΢�� / ���ڿͷ�' },
+              { bridgeId: 'warehouse-bridge-02', title: '�ִ�΢�Žڵ�', scope: '�ִ�Ⱥ��Ϣ / ɨ��֪ͨ' }
+            ]
+          },
+          channels: {
+            personalWechat: { enabled: true, accessMode: 'local_agent', note: '' },
+            enterpriseWechat: { enabled: false, corpId: '', agentId: '', secret: '', token: '', encodingAesKey: '' },
+            officialAccount: {
+              enabled: true,
+              appId: 'wx-demo-app-id',
+              appSecret: 'wx-demo-app-secret',
+              token: 'wx-demo-token',
+              encodingAesKey: 'wx-demo-encoding-key'
+            }
+          },
+          ai: {
+            provider: 'deepseek',
+            baseUrl: 'https://api.deepseek.com',
+            apiKey: 'sk-demo',
+            model: 'deepseek-chat',
+            systemPrompt: '�����켣 AI ��ָ������ģ�飬�������Ȼ����ת�ɱ�׼ָ�'
+          },
+          integrations: {
+            feishu: { enabled: true, appId: 'cli_demo', appSecret: 'secret_demo', webhookUrl: 'https://open.feishu.cn/demo' },
+            wecomGroupWebhook: { enabled: true, webhookUrl: 'https://qyapi.weixin.qq.com/cgi-bin/webhook/send?key=demo', secret: 'demo-secret', mentionAll: false, keyword: '�켣' }
+          },
+          modules: [
+            { id: 'message-center', title: '��Ϣģ��', routeKey: 'message.center', enabled: true, timeoutMs: 15000, summary: 'ͳһ��ڡ�Э���жϡ�·�ɺͻظ�����' },
+            { id: 'command-router', title: 'ָ��·��', routeKey: 'router.command', enabled: true, timeoutMs: 8000, summary: '��׼ָ��У�顢·�ɺ�ִ�зַ�' },
+            { id: 'deepseek-dialog', title: 'DeepSeek �Ի�����', routeKey: 'ai.deepseek', enabled: true, timeoutMs: 30000, summary: '��Ȼ���Զ���׷�����׼ָ������' }
+          ]
+        },
+        bridges: [
+          { bridgeId: 'office-pc-01', title: '����ҵ��һ��', scope: '����΢�� / ���ڿͷ�', connected: true, connectedAt: new Date(Date.now() - 1000 * 60 * 40).toISOString(), lastSeenAt: new Date(Date.now() - 1000 * 30).toISOString(), lastEventSummary: '�յ�Ⱥ��Ϣ���ͻ�ѯ��' },
+          { bridgeId: 'warehouse-bridge-02', title: '�ִ�΢�Žڵ�', scope: '�ִ�Ⱥ��Ϣ / ɨ��֪ͨ', connected: true, connectedAt: new Date(Date.now() - 1000 * 60 * 12).toISOString(), lastSeenAt: new Date(Date.now() - 1000 * 45).toISOString(), lastEventSummary: 'ˢ��Ⱥ��Ա���' },
+          { bridgeId: 'sales-pc-03', title: '��ó���۽ڵ�', scope: '��ó΢��Ⱥ', connected: false, connectedAt: null, lastSeenAt: new Date(Date.now() - 1000 * 60 * 130).toISOString(), lastEventSummary: '����' }
+        ],
+        logs: {
+          recentEvents: [
+            { bridgeId: 'office-pc-01', type: 'wechat.recv', at: new Date().toISOString(), summary: '�յ�Ⱥ��Ϣ�����ѯ����״̬' },
+            { bridgeId: 'warehouse-bridge-02', type: 'bridge.heartbeat', at: new Date(Date.now() - 1000 * 60 * 4).toISOString(), summary: '��������' },
+            { bridgeId: 'sales-pc-03', type: 'bridge.disconnect', at: new Date(Date.now() - 1000 * 60 * 35).toISOString(), summary: '���ӶϿ����ȴ�����' }
+          ],
+          recentCommandResults: [
+            { bridgeId: 'office-pc-01', command: 'wechat.refresh_group_list', at: new Date().toISOString(), status: 'success', summary: '�ɹ�ˢ�� 12 ��΢��Ⱥ' },
+            { bridgeId: 'warehouse-bridge-02', command: 'wechat.refresh_group_members', at: new Date(Date.now() - 1000 * 60 * 10).toISOString(), status: 'success', summary: '��Ա�����Ѹ���' }
+          ]
+        }
+      };
+
+      window.fetch = async (path, options = {}) => {
+        const url = typeof path === 'string' ? path : path.url;
+        const ok = (payload) => new Response(JSON.stringify(payload), { status: 200, headers: { 'Content-Type': 'application/json' } });
+        if (url.endsWith('/api/bootstrap')) return ok(mockBootstrap);
+        if (url.endsWith('/api/auth/logout')) return ok({ ok: true });
+        if (url.endsWith('/api/auth/login')) return ok(mockBootstrap);
+        if (url.endsWith('/api/config/relay') || url.endsWith('/api/config/modules') || url.endsWith('/api/config/system') || url.endsWith('/api/bridges/command')) {
+          return ok({ ok: true });
+        }
+        return ok({ ok: true });
+      };
+    </script>
+    <script type="module" src="/app.js"></script>
+  
+
+</body></html>

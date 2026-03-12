@@ -1,0 +1,670 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>System Settings Mobile Preview</title>
+    <style>
+      :root {
+        --bg: #eef2f6;
+        --surface: #ffffff;
+        --surface-soft: #f7f9fc;
+        --line: #e5eaf0;
+        --text: #1f2937;
+        --text-soft: #6b7280;
+        --text-muted: #98a2b3;
+        --primary: #2563eb;
+        --primary-soft: #eaf2ff;
+        --primary-line: #cfe0ff;
+        --success: #22c55e;
+        --warning: #d89a12;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        padding: 24px 14px;
+        background:
+          radial-gradient(circle at top, rgba(37, 99, 235, 0.06), transparent 30%),
+          linear-gradient(180deg, #f4f6f9 0%, var(--bg) 100%);
+        color: var(--text);
+        font-family: "SF Pro Display", "PingFang SC", "Microsoft YaHei", sans-serif;
+      }
+
+      .screen {
+        width: 430px;
+        max-width: 100%;
+        min-height: 1200px;
+        padding: 14px 14px 28px;
+        background: #f3f5f7;
+      }
+
+      .statusbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 4px 6px 10px;
+        font-size: 14px;
+        font-weight: 600;
+      }
+
+      .status-icons {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .signal {
+        display: flex;
+        align-items: flex-end;
+        gap: 3px;
+        height: 14px;
+      }
+
+      .signal span {
+        width: 3px;
+        border-radius: 999px;
+        background: #111827;
+      }
+
+      .signal span:nth-child(1) { height: 6px; }
+      .signal span:nth-child(2) { height: 8px; }
+      .signal span:nth-child(3) { height: 11px; }
+      .signal span:nth-child(4) { height: 14px; }
+
+      .wifi {
+        width: 16px;
+        height: 12px;
+        border: 2px solid #111827;
+        border-top-color: transparent;
+        border-left-color: transparent;
+        transform: rotate(45deg);
+        border-radius: 2px 6px 2px 6px;
+      }
+
+      .battery {
+        width: 24px;
+        height: 12px;
+        border: 1.8px solid #111827;
+        border-radius: 4px;
+        position: relative;
+      }
+
+      .battery::before {
+        content: "";
+        position: absolute;
+        top: 2px;
+        left: 2px;
+        right: 5px;
+        bottom: 2px;
+        border-radius: 2px;
+        background: #111827;
+      }
+
+      .battery::after {
+        content: "";
+        position: absolute;
+        top: 3px;
+        right: -4px;
+        width: 2px;
+        height: 4px;
+        border-radius: 0 2px 2px 0;
+        background: #111827;
+      }
+
+      .topbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 6px 2px 18px;
+      }
+
+      .topbar__left,
+      .topbar__right {
+        width: 44px;
+        display: flex;
+        align-items: center;
+      }
+
+      .topbar__right {
+        justify-content: flex-end;
+      }
+
+      .back {
+        width: 18px;
+        height: 18px;
+        border-left: 3px solid #111827;
+        border-bottom: 3px solid #111827;
+        transform: rotate(45deg);
+        margin-left: 8px;
+      }
+
+      .menu-dot {
+        width: 6px;
+        height: 6px;
+        border-radius: 999px;
+        background: #111827;
+        box-shadow: 0 -10px 0 #111827, 0 10px 0 #111827;
+      }
+
+      .title {
+        font-size: 20px;
+        font-weight: 700;
+        letter-spacing: 0.02em;
+      }
+
+      .stack {
+        display: grid;
+        gap: 14px;
+      }
+
+      .card {
+        border: 1px solid var(--line);
+        background: var(--surface);
+        border-radius: 14px;
+        overflow: hidden;
+        box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
+      }
+
+      .card__body {
+        padding: 18px;
+      }
+
+      .overview {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 132px;
+        gap: 16px;
+        align-items: start;
+      }
+
+      .overview__title {
+        font-size: 17px;
+        font-weight: 700;
+        margin-bottom: 14px;
+      }
+
+      .overview__score {
+        display: flex;
+        align-items: baseline;
+        gap: 10px;
+        margin-bottom: 14px;
+      }
+
+      .overview__score strong {
+        font-size: 16px;
+      }
+
+      .overview__score span {
+        color: var(--primary);
+        font-size: 16px;
+        font-weight: 700;
+      }
+
+      .status-list {
+        display: grid;
+        gap: 12px;
+      }
+
+      .status-item {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        color: var(--text-soft);
+        font-size: 14px;
+      }
+
+      .status-item b {
+        color: var(--text);
+        font-weight: 600;
+      }
+
+      .status-icon {
+        width: 22px;
+        height: 22px;
+        border-radius: 999px;
+        display: grid;
+        place-items: center;
+        flex: none;
+        font-size: 12px;
+        font-weight: 800;
+        color: #fff;
+      }
+
+      .status-icon--ok {
+        background: var(--success);
+      }
+
+      .status-icon--warn {
+        background: var(--warning);
+      }
+
+      .ring-wrap {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 12px;
+        padding-top: 2px;
+      }
+
+      .ring {
+        width: 118px;
+        height: 118px;
+        border-radius: 999px;
+        background:
+          radial-gradient(circle at center, #fff 58%, transparent 59%),
+          conic-gradient(
+            from 270deg,
+            #89b5ff 0deg 145deg,
+            #2563eb 145deg 270deg,
+            #dce9ff 270deg 360deg
+          );
+        display: grid;
+        place-items: center;
+      }
+
+      .ring span {
+        font-size: 28px;
+        font-weight: 700;
+      }
+
+      .ring-meta {
+        font-size: 13px;
+        color: var(--text-soft);
+      }
+
+      .card-foot {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-top: 16px;
+        color: var(--text-muted);
+        font-size: 13px;
+      }
+
+      .chevron {
+        width: 10px;
+        height: 10px;
+        border-top: 2px solid #c5cdd8;
+        border-right: 2px solid #c5cdd8;
+        transform: rotate(45deg);
+        flex: none;
+      }
+
+      .section-head {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 18px 18px 14px;
+      }
+
+      .section-head__main {
+        min-width: 0;
+        flex: 1;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .section-head__icon {
+        width: 42px;
+        height: 42px;
+        border-radius: 10px;
+        display: grid;
+        place-items: center;
+        color: #fff;
+        font-size: 18px;
+        font-weight: 700;
+        flex: none;
+      }
+
+      .section-head__title {
+        font-size: 18px;
+        font-weight: 700;
+        white-space: nowrap;
+      }
+
+      .section-head__meta {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-left: auto;
+        min-width: 0;
+      }
+
+      .head-pill {
+        max-width: 132px;
+        height: 26px;
+        padding: 0 10px;
+        border-radius: 999px;
+        display: inline-flex;
+        align-items: center;
+        font-size: 12px;
+        font-weight: 600;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .head-pill--warning {
+        background: #fff5e4;
+        color: #b7791f;
+        border: 1px solid #f7dfb0;
+      }
+
+      .head-pill--success {
+        background: #edf5ff;
+        color: var(--primary);
+        border: 1px solid #d5e4ff;
+      }
+
+      .divider {
+        height: 1px;
+        background: #edf1f5;
+        margin: 0 18px;
+      }
+
+      .field-list {
+        display: grid;
+        gap: 14px;
+        padding: 16px 18px 14px;
+      }
+
+      .field-row {
+        display: grid;
+        grid-template-columns: 90px minmax(0, 1fr);
+        gap: 8px;
+        align-items: center;
+        font-size: 14px;
+      }
+
+      .field-row__label {
+        font-weight: 600;
+        color: #374151;
+      }
+
+      .field-row__value {
+        min-width: 0;
+        color: var(--text-soft);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .secret-box {
+        height: 36px;
+        border: 1px solid #e8ecf2;
+        background: var(--surface-soft);
+        border-radius: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 12px;
+        color: var(--text-muted);
+        gap: 10px;
+      }
+
+      .secret-box span:first-child {
+        min-width: 0;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .eye {
+        width: 18px;
+        height: 12px;
+        border: 1.8px solid #adb7c6;
+        border-radius: 999px;
+        position: relative;
+        flex: none;
+      }
+
+      .eye::before {
+        content: "";
+        position: absolute;
+        inset: 3px;
+        border-radius: 999px;
+        background: #adb7c6;
+      }
+
+      .action-row {
+        display: grid;
+        grid-template-columns: 112px minmax(0, 1fr) auto;
+        gap: 12px;
+        align-items: center;
+        padding: 14px 18px 18px;
+      }
+
+      .action-btn {
+        height: 38px;
+        border: 0;
+        border-radius: 10px;
+        background: var(--primary);
+        color: #fff;
+        font-size: 13px;
+        font-weight: 700;
+        letter-spacing: 0.01em;
+      }
+
+      .action-meta {
+        color: var(--text-soft);
+        font-size: 13px;
+        line-height: 1;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .inline-chip {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        color: var(--primary);
+        font-size: 13px;
+        font-weight: 600;
+        white-space: nowrap;
+      }
+
+      .inline-chip::before {
+        content: "";
+        width: 18px;
+        height: 18px;
+        border-radius: 999px;
+        background: var(--primary-soft);
+        border: 1px solid var(--primary-line);
+      }
+
+      .summary-row {
+        padding: 0 18px 18px;
+        color: var(--text-soft);
+        font-size: 14px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .summary-row b {
+        color: var(--text);
+        font-weight: 600;
+      }
+
+      @media (max-width: 460px) {
+        body {
+          padding: 0;
+          background: #f3f5f7;
+        }
+
+        .screen {
+          width: 100%;
+          padding-inline: 10px;
+        }
+
+        .overview {
+          grid-template-columns: 1fr;
+        }
+
+        .ring-wrap {
+          flex-direction: row;
+          justify-content: space-between;
+        }
+
+        .action-row {
+          grid-template-columns: 1fr;
+          align-items: start;
+        }
+
+        .section-head__meta {
+          gap: 8px;
+        }
+
+        .head-pill {
+          max-width: 110px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="screen">
+      <div class="statusbar">
+        <span>9:41</span>
+        <div class="status-icons">
+          <div class="signal"><span></span><span></span><span></span><span></span></div>
+          <div class="wifi"></div>
+          <div class="battery"></div>
+        </div>
+      </div>
+
+      <header class="topbar">
+        <div class="topbar__left"><span class="back"></span></div>
+        <div class="title">系统配置</div>
+        <div class="topbar__right"><span class="menu-dot"></span></div>
+      </header>
+
+      <section class="stack">
+        <article class="card">
+          <div class="card__body">
+            <div class="overview">
+              <div>
+                <div class="overview__title">概览</div>
+                <div class="overview__score">
+                  <strong>配置完成度</strong>
+                  <span>75%</span>
+                </div>
+                <div class="status-list">
+                  <div class="status-item">
+                    <span class="status-icon status-icon--warn">!</span>
+                    <span><b>微信公众号：</b>域名未校验</span>
+                  </div>
+                  <div class="status-item">
+                    <span class="status-icon status-icon--ok">✓</span>
+                    <span><b>飞书：</b>Webhook 可用</span>
+                  </div>
+                  <div class="status-item">
+                    <span class="status-icon status-icon--ok">✓</span>
+                    <span><b>DeepSeek：</b>最近测试成功</span>
+                  </div>
+                </div>
+                <div class="card-foot">
+                  <span>最后同步时间：2026-03-11 09:41:12</span>
+                  <span class="chevron"></span>
+                </div>
+              </div>
+              <div class="ring-wrap">
+                <div class="ring"><span>75%</span></div>
+                <div class="ring-meta">剩余待完成 0.7%</div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="section-head">
+            <div class="section-head__main">
+              <div class="section-head__icon" style="background:#4ec456;">微</div>
+              <div class="section-head__title">微信公众号</div>
+            </div>
+            <div class="section-head__meta">
+              <span class="head-pill head-pill--warning">域名未校验</span>
+              <span class="chevron"></span>
+            </div>
+          </div>
+          <div class="divider"></div>
+          <div class="field-list">
+            <div class="field-row">
+              <div class="field-row__label">AppID:</div>
+              <div class="field-row__value">wx1234567890bcdef</div>
+            </div>
+            <div class="field-row">
+              <div class="field-row__label">AppSecret:</div>
+              <div class="field-row__value">
+                <div class="secret-box">
+                  <span>d81c5bf8....</span>
+                  <span class="eye"></span>
+                </div>
+              </div>
+            </div>
+            <div class="field-row">
+              <div class="field-row__label">服务域名:</div>
+              <div class="field-row__value">https://www.domain.com/wechat/callback</div>
+            </div>
+          </div>
+          <div class="action-row">
+            <button class="action-btn">发送测试</button>
+            <div class="action-meta">最近校验：2026-03-11 16:36:12 · Token 需复核</div>
+            <span class="chevron"></span>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="section-head">
+            <div class="section-head__main">
+              <div class="section-head__icon" style="background:#152f4a;">D</div>
+              <div class="section-head__title">DeepSeek</div>
+            </div>
+            <div class="section-head__meta">
+              <span class="head-pill head-pill--success">已连接</span>
+              <span class="chevron"></span>
+            </div>
+          </div>
+          <div class="divider"></div>
+          <div class="summary-row">
+            <b>API Key</b>：sk-380Pczt.... · <b>Base URL</b>：https://api.deepseek.com/v1
+          </div>
+          <div class="action-row" style="padding-top:0">
+            <button class="action-btn">发送测试</button>
+            <div class="action-meta">最近延迟：420ms</div>
+            <div class="inline-chip">应用到成员</div>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="section-head">
+            <div class="section-head__main">
+              <div class="section-head__icon" style="background:#2f8cff;">企</div>
+              <div class="section-head__title">企微 Webhook</div>
+            </div>
+            <div class="section-head__meta">
+              <span class="head-pill head-pill--success">运行正常</span>
+              <span class="chevron"></span>
+            </div>
+          </div>
+          <div class="divider"></div>
+          <div class="summary-row">
+            <b>Webhook</b>：https://qyapi.weixin.qq... · <b>签名配置</b>：文本、图片、卡片
+          </div>
+          <div class="action-row" style="padding-top:0">
+            <button class="action-btn">发送测试</button>
+            <div class="action-meta">最近推送状态：<span style="color:#2563eb;font-weight:700">成功</span></div>
+            <div class="inline-chip">应用到成员</div>
+          </div>
+        </article>
+      </section>
+    </main>
+  </body>
+</html>

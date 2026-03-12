@@ -1,0 +1,398 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tianji Logistics Cloud Console</title>
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <div id="app">
+    <div class="tj-app">
+      
+    <aside class="tj-aside">
+      <div class="tj-aside-inner">
+        <div class="tj-aside-brand">
+          <img class="tj-aside-logo" src="/assets/tianji-logistics-mark.svg" alt="Tianji Logistics">
+          <div>
+            <div class="tj-aside-brand-title">Tianji Logistics</div>
+            <div class="tj-aside-brand-subtitle">Cloud Console</div>
+          </div>
+        </div>
+        <div class="tj-aside-section">控制台</div>
+        <nav class="tj-nav">
+      <a href="#overview" class="tj-nav-link " data-nav="overview">
+        <span class="tj-icon tj-icon--overview"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12.5 12 4l9 8.5"></path><path d="M6 10.5V20h12v-9.5"></path><path d="M10 20v-5h4v5"></path></svg></span>
+        <span>总览</span>
+      </a>
+    
+      <a href="#message-center" class="tj-nav-link " data-nav="message-center">
+        <span class="tj-icon tj-icon--message"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h14a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H11l-4 4v-4H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z"></path></svg></span>
+        <span>信息模块</span>
+      </a>
+    
+      <a href="#agents" class="tj-nav-link is-active" data-nav="agents">
+        <span class="tj-icon tj-icon--agent"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16"></path><path d="M7 3.5v6"></path><path d="M17 3.5v6"></path><rect x="4" y="8" width="16" height="12" rx="2"></rect></svg></span>
+        <span>Agent管理</span>
+      </a>
+    </nav>
+        <div class="tj-aside-footer">
+          <a href="#settings" class="tj-nav-link " data-nav="settings">
+            <span class="tj-icon tj-icon--settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v2.5"></path><path d="M12 18.5V21"></path><path d="M3 12h2.5"></path><path d="M18.5 12H21"></path><path d="m5.8 5.8 1.8 1.8"></path><path d="m16.4 16.4 1.8 1.8"></path><path d="m18.2 5.8-1.8 1.8"></path><path d="m7.6 16.4-1.8 1.8"></path><circle cx="12" cy="12" r="3.4"></circle></svg></span>
+            <span>系统配置</span>
+          </a>
+        </div>
+      </div>
+    </aside>
+  
+      <div class="tj-main">
+        
+    <header class="tj-header">
+      <div class="tj-header-meta">
+        <div class="tj-eyebrow">Cloud Platform</div>
+        <div class="tj-header-platform">tianji-cloud-01</div>
+      </div>
+      <div class="tj-header-actions">
+        <span class="tj-badge tj-badge--success">运行中</span>
+        <div class="tj-header-user">
+          <span class="tj-header-user-dot"></span>
+          <span>admin@demo.com</span>
+        </div>
+        <button class="tj-button tj-button--ghost" type="button" data-action="logout">
+          <span class="tj-icon tj-icon--logout"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 16.5 20 12l-5-4.5"></path><path d="M20 12H9"></path><path d="M10 4H5a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1h5"></path></svg></span>
+          <span>退出登录</span>
+        </button>
+      </div>
+    </header>
+  
+        <main class="tj-content">
+          
+    <section class="tj-page-hero">
+      <div class="tj-page-hero-main">
+        <div class="tj-eyebrow">Tianji Cloud</div>
+        <h1 class="tj-page-title">Agent管理</h1>
+        <p class="tj-page-description">管理本地 Agent 的 Relay 接入、注册白名单、测试指令以及桥接节点状态。</p>
+      </div>
+      <div class="tj-page-badges"><span class="tj-badge tj-badge--success">在线 3 / 注册 5</span><span class="tj-badge tj-badge--success">仅注册表接入</span><span class="tj-badge tj-badge--info">Ping 20000 ms</span></div>
+      
+    </section>
+  
+          
+    <div class="tj-page-stack">
+      <section class="tj-grid tj-grid--two">
+        
+    <section class="tj-card ">
+      <div class="tj-card-head"><div><h3 class="tj-card-title">Relay 接入配置</h3><div class="tj-card-subtitle">本地 Agent 需要填写这里的云端 WebSocket 地址、共享 Token 与接入策略。</div></div></div>
+      <div class="tj-card-body">
+            <form id="relayForm" class="tj-stack">
+              <div class="tj-field">
+                <label class="tj-label">云端 Relay WebSocket 地址</label>
+                <input class="tj-input" name="publicUrl" value="wss://cloud.tianji.ai/relay/local-bridge">
+              </div>
+              <div class="tj-field">
+                <label class="tj-label">共享 Token</label>
+                <input class="tj-input" name="sharedToken" value="cloud-token-demo">
+              </div>
+              <div class="tj-form-grid tj-form-grid--three">
+                <div class="tj-field">
+                  <label class="tj-label">Ping 间隔毫秒</label>
+                  <input class="tj-input" name="pingIntervalMs" type="number" min="1000" value="20000">
+                </div>
+                <div class="tj-field">
+                  <label class="tj-label">允许未知 Agent</label>
+                  <select class="tj-select" name="allowUnknownBridges">
+                    <option value="true">允许</option>
+                    <option value="false" selected="">仅注册表</option>
+                  </select>
+                </div>
+                <div class="tj-field">
+                  <label class="tj-label">当前监听</label>
+                  <div class="tj-code">0.0.0.0:9081/relay/local-bridge</div>
+                </div>
+              </div>
+              <div class="tj-form-actions">
+                <button class="tj-button tj-button--primary" type="submit">保存 Relay 配置</button>
+              </div>
+            </form>
+          </div>
+    </section>
+  
+        
+    <section class="tj-card ">
+      <div class="tj-card-head"><div><h3 class="tj-card-title">云端下发测试指令</h3><div class="tj-card-subtitle">从云端直接向本地 Agent 下发测试命令，验证链路和能力模块。</div></div></div>
+      <div class="tj-card-body">
+            <form id="commandForm" class="tj-stack">
+              <div class="tj-field">
+                <label class="tj-label">目标 Agent</label>
+                <select class="tj-select" name="bridgeId">
+                  <option value="">请选择</option>
+                  <option value="office-pc-01">����ҵ��һ�� (office-pc-01)</option><option value="warehouse-bridge-02">�ִ�΢�Žڵ� (warehouse-bridge-02)</option><option value="sales-pc-03">��ó���۽ڵ� (sales-pc-03)</option>
+                </select>
+              </div>
+              <div class="tj-field">
+                <label class="tj-label">命令</label>
+                <select class="tj-select" name="command">
+                  <option value="wechat.refresh_group_list">wechat.refresh_group_list</option>
+                  <option value="wechat.refresh_group_members">wechat.refresh_group_members</option>
+                  <option value="wechat.lookup_member_name">wechat.lookup_member_name</option>
+                  <option value="wechat.send_text">wechat.send_text</option>
+                  <option value="wechat.qianxun_api">wechat.qianxun_api</option>
+                </select>
+              </div>
+              <div class="tj-field">
+                <label class="tj-label">JSON 参数</label>
+                <textarea class="tj-textarea" rows="7" name="payload" placeholder="{&quot;force&quot;: true}"></textarea>
+              </div>
+              <div class="tj-form-actions">
+                <button class="tj-button tj-button--primary" type="submit">下发指令</button>
+              </div>
+            </form>
+          </div>
+    </section>
+  
+      </section>
+      <section class="tj-grid tj-grid--sidebar">
+        
+    <section class="tj-card ">
+      <div class="tj-card-head"><div><h3 class="tj-card-title">Agent 注册表</h3><div class="tj-card-subtitle">关闭“允许未知 Agent”后，只允许注册表中的桥接节点接入。</div></div><div class="tj-card-actions">
+            <button class="tj-button tj-button--secondary" type="button" data-action="add-bridge-row">
+              <span class="tj-icon tj-icon--plus"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14"></path><path d="M5 12h14"></path></svg></span>
+              <span>新增 Agent</span>
+            </button>
+          </div></div>
+      <div class="tj-card-body">
+            <form id="bridgeRegistryForm" class="tj-stack">
+              
+    <section class="tj-editor tj-editor--compact" data-bridge-row="0">
+      <div class="tj-editor-head">
+        <div>
+          <div class="tj-editor-title">office-pc-01</div>
+          <div class="tj-editor-subtitle">登记桥接节点名称和业务范围</div>
+        </div>
+        <button class="tj-button tj-button--ghost" type="button" data-action="remove-bridge-row" data-index="0">
+          <span class="tj-icon tj-icon--delete"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16"></path><path d="M9 7V4h6v3"></path><path d="M8 7l1 12h6l1-12"></path></svg></span>
+          <span>删除</span>
+        </button>
+      </div>
+      <div class="tj-form-grid tj-form-grid--three">
+        <div class="tj-field">
+          <label class="tj-label">Bridge ID</label>
+          <input class="tj-input" name="bridgeId" value="office-pc-01">
+        </div>
+        <div class="tj-field">
+          <label class="tj-label">显示名称</label>
+          <input class="tj-input" name="title" value="����ҵ��һ��">
+        </div>
+        <div class="tj-field">
+          <label class="tj-label">业务范围</label>
+          <input class="tj-input" name="scope" value="����΢�� / ���ڿͷ�">
+        </div>
+      </div>
+    </section>
+  
+    <section class="tj-editor tj-editor--compact" data-bridge-row="1">
+      <div class="tj-editor-head">
+        <div>
+          <div class="tj-editor-title">warehouse-bridge-02</div>
+          <div class="tj-editor-subtitle">登记桥接节点名称和业务范围</div>
+        </div>
+        <button class="tj-button tj-button--ghost" type="button" data-action="remove-bridge-row" data-index="1">
+          <span class="tj-icon tj-icon--delete"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16"></path><path d="M9 7V4h6v3"></path><path d="M8 7l1 12h6l1-12"></path></svg></span>
+          <span>删除</span>
+        </button>
+      </div>
+      <div class="tj-form-grid tj-form-grid--three">
+        <div class="tj-field">
+          <label class="tj-label">Bridge ID</label>
+          <input class="tj-input" name="bridgeId" value="warehouse-bridge-02">
+        </div>
+        <div class="tj-field">
+          <label class="tj-label">显示名称</label>
+          <input class="tj-input" name="title" value="�ִ�΢�Žڵ�">
+        </div>
+        <div class="tj-field">
+          <label class="tj-label">业务范围</label>
+          <input class="tj-input" name="scope" value="�ִ�Ⱥ��Ϣ / ɨ��֪ͨ">
+        </div>
+      </div>
+    </section>
+  
+              <div class="tj-form-actions">
+                <button class="tj-button tj-button--primary" type="submit">保存注册表</button>
+              </div>
+            </form>
+          </div>
+    </section>
+  
+        
+    <section class="tj-card ">
+      <div class="tj-card-head"><div><h3 class="tj-card-title">个人微信接入说明</h3><div class="tj-card-subtitle">本地 Agent 负责个人微信接入，云端只维护 Relay 和注册表。</div></div></div>
+      <div class="tj-card-body">
+            <ol class="tj-step-list">
+              <li><span>1</span><div><strong>本地 Agent 连接云端 Relay</strong><p>在本地 Agent 填写这里维护的云服务器地址和 Token。</p></div></li>
+              <li><span>2</span><div><strong>千寻连接本地 Agent</strong><p>个人微信监听由本地 Agent 与千寻反向 WebSocket 完成。</p></div></li>
+              <li><span>3</span><div><strong>云端统一调度</strong><p>消息上传后由信息模块统一判断、路由和回复。</p></div></li>
+            </ol>
+          </div>
+    </section>
+  
+      </section>
+
+      
+    <section class="tj-card ">
+      <div class="tj-card-head"><div><h3 class="tj-card-title">桥接节点列表</h3><div class="tj-card-subtitle">查看桥接节点在线状态、最近事件和最近活动时间。</div></div></div>
+      <div class="tj-card-body">
+    <div class="tj-table-wrap">
+      <table class="tj-table">
+        <thead>
+          <tr>
+            <th>Bridge</th>
+            <th>业务范围</th>
+            <th>状态</th>
+            <th>最后事件</th>
+            <th>最近活动</th>
+          </tr>
+        </thead>
+        <tbody>
+          
+                <tr>
+                  <td>
+                    <div class="tj-table-title">office-pc-01</div>
+                    <div class="tj-table-subtitle">����ҵ��һ��</div>
+                  </td>
+                  <td>����΢�� / ���ڿͷ�</td>
+                  <td><span class="tj-badge tj-badge--success">已连接</span></td>
+                  <td>�յ�Ⱥ��Ϣ���ͻ�ѯ��</td>
+                  <td>2026/3/7 12:19:46</td>
+                </tr>
+              
+                <tr>
+                  <td>
+                    <div class="tj-table-title">warehouse-bridge-02</div>
+                    <div class="tj-table-subtitle">�ִ�΢�Žڵ�</div>
+                  </td>
+                  <td>�ִ�Ⱥ��Ϣ / ɨ��֪ͨ</td>
+                  <td><span class="tj-badge tj-badge--success">已连接</span></td>
+                  <td>ˢ��Ⱥ��Ա���</td>
+                  <td>2026/3/7 12:19:31</td>
+                </tr>
+              
+                <tr>
+                  <td>
+                    <div class="tj-table-title">sales-pc-03</div>
+                    <div class="tj-table-subtitle">��ó���۽ڵ�</div>
+                  </td>
+                  <td>��ó΢��Ⱥ</td>
+                  <td><span class="tj-badge tj-badge--warning">未连接</span></td>
+                  <td>����</td>
+                  <td>2026/3/7 10:10:16</td>
+                </tr>
+              
+        </tbody>
+      </table>
+    </div>
+  </div>
+    </section>
+  
+    </div>
+  
+        </main>
+      </div>
+    </div>
+  </div>
+    <script>
+      const params = new URLSearchParams(window.location.search);
+      const view = params.get('view') || 'overview';
+      window.location.hash = view;
+
+      const mockBootstrap = {
+        authenticated: true,
+        user: { email: 'admin@demo.com' },
+        loginHint: { email: 'admin@demo.com' },
+        dashboard: {
+          status: 'running',
+          platformId: 'tianji-cloud-01',
+          startedAt: new Date(Date.now() - 1000 * 60 * 93).toISOString(),
+          relay: { publicUrl: 'wss://cloud.tianji.ai/relay/local-bridge' },
+          stats: {
+            connectedAgents: 3,
+            registeredAgents: 5,
+            eventsReceived: 1248,
+            commandsIssued: 72
+          }
+        },
+        config: {
+          relay: {
+            bindHost: '0.0.0.0',
+            port: 9081,
+            path: '/relay/local-bridge',
+            publicUrl: 'wss://cloud.tianji.ai/relay/local-bridge',
+            sharedToken: 'cloud-token-demo',
+            pingIntervalMs: 20000,
+            allowUnknownBridges: false,
+            knownBridges: [
+              { bridgeId: 'office-pc-01', title: '����ҵ��һ��', scope: '����΢�� / ���ڿͷ�' },
+              { bridgeId: 'warehouse-bridge-02', title: '�ִ�΢�Žڵ�', scope: '�ִ�Ⱥ��Ϣ / ɨ��֪ͨ' }
+            ]
+          },
+          channels: {
+            personalWechat: { enabled: true, accessMode: 'local_agent', note: '' },
+            enterpriseWechat: { enabled: false, corpId: '', agentId: '', secret: '', token: '', encodingAesKey: '' },
+            officialAccount: {
+              enabled: true,
+              appId: 'wx-demo-app-id',
+              appSecret: 'wx-demo-app-secret',
+              token: 'wx-demo-token',
+              encodingAesKey: 'wx-demo-encoding-key'
+            }
+          },
+          ai: {
+            provider: 'deepseek',
+            baseUrl: 'https://api.deepseek.com',
+            apiKey: 'sk-demo',
+            model: 'deepseek-chat',
+            systemPrompt: '�����켣 AI ��ָ������ģ�飬�������Ȼ����ת�ɱ�׼ָ�'
+          },
+          integrations: {
+            feishu: { enabled: true, appId: 'cli_demo', appSecret: 'secret_demo', webhookUrl: 'https://open.feishu.cn/demo' },
+            wecomGroupWebhook: { enabled: true, webhookUrl: 'https://qyapi.weixin.qq.com/cgi-bin/webhook/send?key=demo', secret: 'demo-secret', mentionAll: false, keyword: '�켣' }
+          },
+          modules: [
+            { id: 'message-center', title: '��Ϣģ��', routeKey: 'message.center', enabled: true, timeoutMs: 15000, summary: 'ͳһ��ڡ�Э���жϡ�·�ɺͻظ�����' },
+            { id: 'command-router', title: 'ָ��·��', routeKey: 'router.command', enabled: true, timeoutMs: 8000, summary: '��׼ָ��У�顢·�ɺ�ִ�зַ�' },
+            { id: 'deepseek-dialog', title: 'DeepSeek �Ի�����', routeKey: 'ai.deepseek', enabled: true, timeoutMs: 30000, summary: '��Ȼ���Զ���׷�����׼ָ������' }
+          ]
+        },
+        bridges: [
+          { bridgeId: 'office-pc-01', title: '����ҵ��һ��', scope: '����΢�� / ���ڿͷ�', connected: true, connectedAt: new Date(Date.now() - 1000 * 60 * 40).toISOString(), lastSeenAt: new Date(Date.now() - 1000 * 30).toISOString(), lastEventSummary: '�յ�Ⱥ��Ϣ���ͻ�ѯ��' },
+          { bridgeId: 'warehouse-bridge-02', title: '�ִ�΢�Žڵ�', scope: '�ִ�Ⱥ��Ϣ / ɨ��֪ͨ', connected: true, connectedAt: new Date(Date.now() - 1000 * 60 * 12).toISOString(), lastSeenAt: new Date(Date.now() - 1000 * 45).toISOString(), lastEventSummary: 'ˢ��Ⱥ��Ա���' },
+          { bridgeId: 'sales-pc-03', title: '��ó���۽ڵ�', scope: '��ó΢��Ⱥ', connected: false, connectedAt: null, lastSeenAt: new Date(Date.now() - 1000 * 60 * 130).toISOString(), lastEventSummary: '����' }
+        ],
+        logs: {
+          recentEvents: [
+            { bridgeId: 'office-pc-01', type: 'wechat.recv', at: new Date().toISOString(), summary: '�յ�Ⱥ��Ϣ�����ѯ����״̬' },
+            { bridgeId: 'warehouse-bridge-02', type: 'bridge.heartbeat', at: new Date(Date.now() - 1000 * 60 * 4).toISOString(), summary: '��������' },
+            { bridgeId: 'sales-pc-03', type: 'bridge.disconnect', at: new Date(Date.now() - 1000 * 60 * 35).toISOString(), summary: '���ӶϿ����ȴ�����' }
+          ],
+          recentCommandResults: [
+            { bridgeId: 'office-pc-01', command: 'wechat.refresh_group_list', at: new Date().toISOString(), status: 'success', summary: '�ɹ�ˢ�� 12 ��΢��Ⱥ' },
+            { bridgeId: 'warehouse-bridge-02', command: 'wechat.refresh_group_members', at: new Date(Date.now() - 1000 * 60 * 10).toISOString(), status: 'success', summary: '��Ա�����Ѹ���' }
+          ]
+        }
+      };
+
+      window.fetch = async (path, options = {}) => {
+        const url = typeof path === 'string' ? path : path.url;
+        const ok = (payload) => new Response(JSON.stringify(payload), { status: 200, headers: { 'Content-Type': 'application/json' } });
+        if (url.endsWith('/api/bootstrap')) return ok(mockBootstrap);
+        if (url.endsWith('/api/auth/logout')) return ok({ ok: true });
+        if (url.endsWith('/api/auth/login')) return ok(mockBootstrap);
+        if (url.endsWith('/api/config/relay') || url.endsWith('/api/config/modules') || url.endsWith('/api/config/system') || url.endsWith('/api/bridges/command')) {
+          return ok({ ok: true });
+        }
+        return ok({ ok: true });
+      };
+    </script>
+    <script type="module" src="/app.js"></script>
+  
+
+</body></html>

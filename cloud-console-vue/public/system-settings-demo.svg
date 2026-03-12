@@ -1,0 +1,229 @@
+<svg width="1600" height="980" viewBox="0 0 1600 980" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="appBg" x1="0" y1="0" x2="0" y2="980" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F3F6FB"/>
+      <stop offset="1" stop-color="#F8FAFD"/>
+    </linearGradient>
+    <linearGradient id="asideBg" x1="0" y1="0" x2="0" y2="980" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#071120"/>
+      <stop offset="1" stop-color="#0E182C"/>
+    </linearGradient>
+    <linearGradient id="heroBg" x1="372" y1="154" x2="372" y2="340" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F8FBFF"/>
+      <stop offset="1" stop-color="#EEF5FF"/>
+    </linearGradient>
+    <filter id="cardShadow" x="-20" y="-20" width="1640" height="1040" filterUnits="userSpaceOnUse">
+      <feDropShadow dx="0" dy="12" stdDeviation="16" flood-color="#0F172A" flood-opacity="0.08"/>
+    </filter>
+    <style>
+      .title { font: 700 28px 'Microsoft YaHei', 'PingFang SC', sans-serif; fill: #0F172A; }
+      .section { font: 700 22px 'Microsoft YaHei', 'PingFang SC', sans-serif; fill: #0F172A; }
+      .subtle { font: 500 13px 'Microsoft YaHei', 'PingFang SC', sans-serif; fill: #64748B; }
+      .eyebrow { font: 700 11px 'Microsoft YaHei', 'PingFang SC', sans-serif; letter-spacing: 2px; fill: #94A3B8; }
+      .navTitle { font: 700 14px 'Microsoft YaHei', 'PingFang SC', sans-serif; fill: #F8FAFC; }
+      .navText { font: 400 12px 'Microsoft YaHei', 'PingFang SC', sans-serif; fill: #B7C4D7; }
+      .cardTitle { font: 700 16px 'Microsoft YaHei', 'PingFang SC', sans-serif; fill: #0F172A; }
+      .cardText { font: 500 13px 'Microsoft YaHei', 'PingFang SC', sans-serif; fill: #475569; }
+      .metricLabel { font: 700 11px 'Microsoft YaHei', 'PingFang SC', sans-serif; letter-spacing: 1.5px; fill: #94A3B8; }
+      .metricValue { font: 700 20px 'Microsoft YaHei', 'PingFang SC', sans-serif; fill: #0F172A; }
+      .buttonText { font: 700 12px 'Microsoft YaHei', 'PingFang SC', sans-serif; }
+      .fieldLabel { font: 600 12px 'Microsoft YaHei', 'PingFang SC', sans-serif; fill: #64748B; }
+      .fieldValue { font: 500 13px 'Microsoft YaHei', 'PingFang SC', sans-serif; fill: #0F172A; }
+      .pill { font: 700 11px 'Microsoft YaHei', 'PingFang SC', sans-serif; }
+    </style>
+  </defs>
+
+  <rect width="1600" height="980" fill="url(#appBg)"/>
+
+  <g filter="url(#cardShadow)">
+    <rect x="24" y="24" width="1552" height="932" rx="28" fill="#FFFFFF"/>
+  </g>
+
+  <rect x="24" y="24" width="286" height="932" rx="28" fill="url(#asideBg)"/>
+  <rect x="24" y="24" width="286" height="932" rx="28" stroke="#122038" stroke-width="1"/>
+
+  <g>
+    <rect x="58" y="56" width="54" height="54" rx="16" fill="#FFFFFF"/>
+    <rect x="74" y="72" width="22" height="22" rx="8" fill="#3B82F6"/>
+    <text x="126" y="80" class="navTitle" font-size="22">Tianji Cloud</text>
+    <text x="126" y="100" class="navText">Cloud Console</text>
+  </g>
+
+  <text x="58" y="144" class="eyebrow">NAVIGATION</text>
+
+  <g>
+    <rect x="46" y="168" width="242" height="66" rx="18" fill="#FFFFFF12" stroke="#FFFFFF1A"/>
+    <rect x="58" y="181" width="38" height="38" rx="12" fill="#FFFFFF1A"/>
+    <text x="110" y="192" class="navTitle">总览</text>
+    <text x="110" y="212" class="navText">平台状态与焦点信息</text>
+  </g>
+  <g>
+    <rect x="46" y="244" width="242" height="66" rx="18" fill="#FFFFFF12" stroke="#FFFFFF1A"/>
+    <rect x="58" y="257" width="38" height="38" rx="12" fill="#FFFFFF1A"/>
+    <text x="110" y="268" class="navTitle">消息中心</text>
+    <text x="110" y="288" class="navText">模块配置与消息路由</text>
+  </g>
+  <g>
+    <rect x="46" y="320" width="242" height="66" rx="18" fill="#FFFFFF12" stroke="#FFFFFF1A"/>
+    <rect x="58" y="333" width="38" height="38" rx="12" fill="#FFFFFF1A"/>
+    <text x="110" y="344" class="navTitle">Agent 管理</text>
+    <text x="110" y="364" class="navText">桥接节点与打印配置</text>
+  </g>
+  <g>
+    <rect x="46" y="396" width="242" height="66" rx="18" fill="#1E40AF66" stroke="#60A5FA99"/>
+    <rect x="58" y="409" width="38" height="38" rx="12" fill="#FFFFFF1F"/>
+    <text x="110" y="420" class="navTitle">系统配置</text>
+    <text x="110" y="440" class="navText">平台接入与安全参数</text>
+  </g>
+
+  <rect x="310" y="24" width="1266" height="72" rx="0" fill="#FFFFFF"/>
+  <line x1="310" y1="96" x2="1576" y2="96" stroke="#E2E8F0"/>
+  <g>
+    <rect x="336" y="40" width="38" height="38" rx="12" fill="#F8FAFC" stroke="#D9E2EC"/>
+    <path d="M349 52H361M349 59H361M349 66H361" stroke="#334155" stroke-width="2" stroke-linecap="round"/>
+  </g>
+  <text x="394" y="54" class="eyebrow">Cloud Console</text>
+  <text x="394" y="80" class="title">系统配置</text>
+  <text x="1404" y="59" class="subtle">admin@demo.com</text>
+  <rect x="1488" y="39" width="48" height="38" rx="14" fill="#F8FAFC" stroke="#D9E2EC"/>
+  <text x="1503" y="63" class="buttonText" fill="#334155">AD</text>
+
+  <g>
+    <rect x="340" y="122" width="1198" height="182" rx="22" fill="url(#heroBg)" stroke="#DBE8F7"/>
+    <text x="368" y="152" class="eyebrow">PLATFORM SETTINGS</text>
+    <text x="368" y="182" class="title">系统配置工作台</text>
+    <text x="368" y="208" class="subtle">统一管理平台接入、安全策略、AI 服务与消息推送配置。</text>
+
+    <rect x="368" y="232" width="118" height="28" rx="14" fill="#DCFCE7"/>
+    <text x="398" y="251" class="pill" fill="#166534">已连接</text>
+    <rect x="496" y="232" width="126" height="28" rx="14" fill="#DBEAFE"/>
+    <text x="526" y="251" class="pill" fill="#1D4ED8">4 个配置组</text>
+    <rect x="632" y="232" width="132" height="28" rx="14" fill="#FEF3C7"/>
+    <text x="662" y="251" class="pill" fill="#B45309">2 项待校验</text>
+
+    <rect x="920" y="150" width="180" height="126" rx="18" fill="#FFFFFF" stroke="#DCE7F4"/>
+    <text x="942" y="176" class="metricLabel">接入状态</text>
+    <text x="942" y="210" class="metricValue">在线</text>
+    <text x="942" y="234" class="subtle">基础服务与配置源已同步</text>
+
+    <rect x="1116" y="150" width="180" height="126" rx="18" fill="#FFFFFF" stroke="#DCE7F4"/>
+    <text x="1138" y="176" class="metricLabel">安全策略</text>
+    <text x="1138" y="210" class="metricValue">3 / 5</text>
+    <text x="1138" y="234" class="subtle">域名、签名、令牌待补齐</text>
+
+    <rect x="1312" y="150" width="198" height="126" rx="18" fill="#FFFFFF" stroke="#DCE7F4"/>
+    <text x="1334" y="176" class="metricLabel">最近更新</text>
+    <text x="1334" y="210" class="metricValue" font-size="18">2026-03-11</text>
+    <text x="1334" y="234" class="subtle">09:41 同步到当前工作区</text>
+  </g>
+
+  <g>
+    <rect x="340" y="324" width="300" height="580" rx="20" fill="#FFFFFF" stroke="#E2E8F0"/>
+    <text x="366" y="354" class="eyebrow">CONFIG GROUPS</text>
+    <text x="366" y="382" class="section">配置分组</text>
+    <text x="366" y="404" class="subtle">先选分组，再在右侧编辑详细参数。</text>
+
+    <g>
+      <rect x="360" y="430" width="260" height="78" rx="16" fill="#EFF6FF" stroke="#93C5FD"/>
+      <rect x="374" y="446" width="38" height="38" rx="12" fill="#DBEAFE"/>
+      <text x="426" y="456" class="cardTitle" fill="#1D4ED8">平台接入</text>
+      <text x="426" y="478" class="subtle">域名、Token、回调地址</text>
+      <rect x="540" y="446" width="62" height="24" rx="12" fill="#FEF3C7"/>
+      <text x="559" y="462" class="pill" fill="#B45309">待校验</text>
+    </g>
+
+    <g>
+      <rect x="360" y="520" width="260" height="78" rx="16" fill="#FFFFFF" stroke="#E2E8F0"/>
+      <rect x="374" y="536" width="38" height="38" rx="12" fill="#F1F5F9"/>
+      <text x="426" y="546" class="cardTitle">AI 服务</text>
+      <text x="426" y="568" class="subtle">DeepSeek / 模型与密钥</text>
+      <rect x="546" y="536" width="56" height="24" rx="12" fill="#DCFCE7"/>
+      <text x="562" y="552" class="pill" fill="#166534">已连通</text>
+    </g>
+
+    <g>
+      <rect x="360" y="610" width="260" height="78" rx="16" fill="#FFFFFF" stroke="#E2E8F0"/>
+      <rect x="374" y="626" width="38" height="38" rx="12" fill="#F1F5F9"/>
+      <text x="426" y="636" class="cardTitle">消息推送</text>
+      <text x="426" y="658" class="subtle">企微 Webhook / 飞书机器人</text>
+      <rect x="546" y="626" width="56" height="24" rx="12" fill="#DBEAFE"/>
+      <text x="562" y="642" class="pill" fill="#1D4ED8">正常</text>
+    </g>
+
+    <g>
+      <rect x="360" y="700" width="260" height="78" rx="16" fill="#FFFFFF" stroke="#E2E8F0"/>
+      <rect x="374" y="716" width="38" height="38" rx="12" fill="#F1F5F9"/>
+      <text x="426" y="726" class="cardTitle">安全策略</text>
+      <text x="426" y="748" class="subtle">签名、白名单、敏感配置</text>
+      <rect x="546" y="716" width="62" height="24" rx="12" fill="#FEF3C7"/>
+      <text x="563" y="732" class="pill" fill="#B45309">待补齐</text>
+    </g>
+  </g>
+
+  <g>
+    <rect x="660" y="324" width="878" height="580" rx="20" fill="#FFFFFF" stroke="#E2E8F0"/>
+    <text x="690" y="354" class="eyebrow">DETAIL WORKSPACE</text>
+    <text x="690" y="382" class="section">平台接入</text>
+    <text x="690" y="404" class="subtle">维护公众号、回调域名、签名与接入令牌。</text>
+
+    <rect x="1280" y="340" width="88" height="26" rx="13" fill="#FEF3C7"/>
+    <text x="1308" y="357" class="pill" fill="#B45309">待校验</text>
+    <rect x="1378" y="340" width="130" height="36" rx="12" fill="#2563EB"/>
+    <text x="1416" y="363" class="buttonText" fill="#FFFFFF">保存配置</text>
+
+    <g>
+      <rect x="690" y="430" width="246" height="114" rx="16" fill="#F8FBFF" stroke="#E2E8F0"/>
+      <text x="710" y="454" class="metricLabel">服务域名</text>
+      <text x="710" y="488" class="metricValue">3 / 4</text>
+      <text x="710" y="512" class="subtle">JS 安全域名待确认</text>
+    </g>
+    <g>
+      <rect x="952" y="430" width="246" height="114" rx="16" fill="#F8FBFF" stroke="#E2E8F0"/>
+      <text x="972" y="454" class="metricLabel">Token 状态</text>
+      <text x="972" y="488" class="metricValue">已配置</text>
+      <text x="972" y="512" class="subtle">签名校验最近一次成功</text>
+    </g>
+    <g>
+      <rect x="1214" y="430" width="294" height="114" rx="16" fill="#FFF8E8" stroke="#F5D38A"/>
+      <text x="1234" y="454" class="metricLabel">风险提示</text>
+      <text x="1234" y="488" class="metricValue">1 项</text>
+      <text x="1234" y="512" class="subtle">网页授权域名仍未在微信后台生效</text>
+    </g>
+
+    <g>
+      <rect x="690" y="570" width="818" height="148" rx="18" fill="#F8FAFC" stroke="#E2E8F0"/>
+      <text x="714" y="600" class="cardTitle">基础参数</text>
+      <text x="714" y="622" class="subtle">统一录入 AppID、AppSecret、回调地址和 Token。</text>
+
+      <text x="714" y="656" class="fieldLabel">AppID</text>
+      <rect x="714" y="668" width="228" height="40" rx="12" fill="#FFFFFF" stroke="#D9E2EC"/>
+      <text x="730" y="693" class="fieldValue">wx1234567890abcdef</text>
+
+      <text x="962" y="656" class="fieldLabel">AppSecret</text>
+      <rect x="962" y="668" width="228" height="40" rx="12" fill="#FFFFFF" stroke="#D9E2EC"/>
+      <text x="978" y="693" class="fieldValue">d81c5bf8••••••••</text>
+
+      <text x="1210" y="656" class="fieldLabel">Token</text>
+      <rect x="1210" y="668" width="272" height="40" rx="12" fill="#FFFFFF" stroke="#D9E2EC"/>
+      <text x="1226" y="693" class="fieldValue">cloud-console-token</text>
+    </g>
+
+    <g>
+      <rect x="690" y="736" width="400" height="136" rx="18" fill="#F8FAFC" stroke="#E2E8F0"/>
+      <text x="714" y="766" class="cardTitle">回调与域名</text>
+      <text x="714" y="788" class="subtle">绑定服务地址并检查安全域名是否可用。</text>
+      <rect x="714" y="806" width="352" height="40" rx="12" fill="#FFFFFF" stroke="#D9E2EC"/>
+      <text x="730" y="831" class="fieldValue">https://api.demo.com/wechat/callback</text>
+    </g>
+
+    <g>
+      <rect x="1108" y="736" width="400" height="136" rx="18" fill="#FFF8E8" stroke="#F5D38A"/>
+      <text x="1132" y="766" class="cardTitle">校验提醒</text>
+      <text x="1132" y="792" class="cardText">建议保存后立即发送测试消息，并再次检查网页授权域名。</text>
+      <rect x="1132" y="818" width="106" height="34" rx="12" fill="#22C55E"/>
+      <text x="1160" y="840" class="buttonText" fill="#FFFFFF">发送测试</text>
+      <rect x="1252" y="818" width="116" height="34" rx="12" fill="#FFFFFF" stroke="#D9E2EC"/>
+      <text x="1283" y="840" class="buttonText" fill="#334155">重新校验</text>
+    </g>
+  </g>
+</svg>

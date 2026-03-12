@@ -1,0 +1,12 @@
+{
+  "global": {
+    "wxid_example_global": "运营值班号"
+  },
+  "groups": {
+    "34457730396@chatroom": {
+      "wxid_3sq4tklb6c3121": "张三-销售一组",
+      "wxid_s4icha2bm2zg12": "李四-客服"
+    }
+  }
+}
+

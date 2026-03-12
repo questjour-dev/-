@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>天迹 AI 控制面板</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="shell">
+      <header class="hero">
+        <div class="hero__copy">
+          <p class="eyebrow">Tianji AI</p>
+          <h1>本地微信桥接控制面板</h1>
+          <p class="hero__lead">
+            这里统一配置千寻反向 WebSocket、本地桥接、云服务器中转和群成员名称映射。
+            手机和电脑都能打开这个页面，填完 key 后可以直接联调测试。
+          </p>
+        </div>
+        <div class="hero__actions">
+          <button id="refreshBootstrapBtn" class="button button--secondary">刷新数据</button>
+          <button id="restartRuntimeBtn" class="button button--primary">重启桥接</button>
+        </div>
+      </header>
+
+      <section class="mobile-flow" aria-label="移动端任务导航">
+        <div class="mobile-flow__head">
+          <div>
+            <p class="section-kicker">移动端流程</p>
+            <h2>按任务切换工作区</h2>
+          </div>
+          <span class="section-tip">手机上一次只看一组任务</span>
+        </div>
+
+        <div class="mobile-flow__grid">
+          <button type="button" class="mobile-flow__button is-active" data-mobile-section-button="overview" aria-pressed="true">
+            <span class="mobile-flow__button-title">概览</span>
+            <span class="mobile-flow__button-text">地址、待办检查和运行状态</span>
+          </button>
+          <button type="button" class="mobile-flow__button" data-mobile-section-button="config" aria-pressed="false">
+            <span class="mobile-flow__button-title">配置</span>
+            <span class="mobile-flow__button-text">桥接参数、Safekey 和别名</span>
+          </button>
+          <button type="button" class="mobile-flow__button" data-mobile-section-button="test" aria-pressed="false">
+            <span class="mobile-flow__button-title">测试</span>
+            <span class="mobile-flow__button-text">发送消息、刷新群和原始接口</span>
+          </button>
+          <button type="button" class="mobile-flow__button" data-mobile-section-button="logs" aria-pressed="false">
+            <span class="mobile-flow__button-title">日志</span>
+            <span class="mobile-flow__button-text">最近事件和错误追踪</span>
+          </button>
+        </div>
+
+        <div class="mobile-flow__summary">
+          <strong id="mobileFlowTitle">概览</strong>
+          <p id="mobileFlowText">先看地址、待办检查和当前运行状态，确认桥接是否已经可联调。</p>
+        </div>
+      </section>
+
+      <main class="grid">
+        <section class="card card--wide mobile-flow-card" data-mobile-section="overview">
+          <div class="section-head">
+            <div>
+              <p class="section-kicker">快速开始</p>
+              <h2>访问地址与待办检查</h2>
+            </div>
+            <span class="section-tip">先按这里把地址、Key 和千寻回连配好</span>
+          </div>
+
+          <div class="quick-grid">
+            <article class="quick-card">
+              <h3>控制面板地址</h3>
+              <p class="panel-note">电脑可直接打开，手机请使用同一局域网内的地址。</p>
+              <div id="controlPanelUrls" class="link-stack"></div>
+            </article>
+
+            <article class="quick-card">
+              <h3>千寻反向 WebSocket</h3>
+              <p class="panel-note">千寻里把反向 WebSocket 地址指向下面任一地址，通常优先用 `127.0.0.1`。</p>
+              <div id="qianxunReverseUrls" class="link-stack"></div>
+            </article>
+
+            <article class="quick-card">
+              <h3>开测前检查</h3>
+              <div id="readinessChecklist" class="checklist"></div>
+            </article>
+          </div>
+        </section>
+
+        <section class="card card--highlight overview mobile-flow-card" data-mobile-section="overview">
+          <div class="section-head">
+            <div>
+              <p class="section-kicker">运行总览</p>
+              <h2>当前状态</h2>
+            </div>
+            <span id="runtimeStatusBadge" class="badge badge--neutral">未加载</span>
+          </div>
+
+          <div class="stats">
+            <article class="stat">
+              <span class="stat__label">桥接 ID</span>
+              <strong id="bridgeIdStat">-</strong>
+            </article>
+            <article class="stat">
+              <span class="stat__label">事件总数</span>
+              <strong id="eventsCountStat">0</strong>
+            </article>
+            <article class="stat">
+              <span class="stat__label">云端命令</span>
+              <strong id="commandsCountStat">0</strong>
+            </article>
+            <article class="stat">
+              <span class="stat__label">本地测试</span>
+              <strong id="localTestsStat">0</strong>
+            </article>
+          </div>
+
+          <div class="connection-grid">
+            <article class="connection-card">
+              <div class="connection-card__head">
+                <span>千寻反向 WebSocket</span>
+                <span id="qianxunBadge" class="badge badge--neutral">未连接</span>
+              </div>
+              <dl class="kv">
+                <div><dt>监听地址</dt><dd id="qianxunListenValue">-</dd></div>
+                <div><dt>主账号</dt><dd id="qianxunAccountValue">-</dd></div>
+                <div><dt>最近消息</dt><dd id="qianxunLastMessageValue">-</dd></div>
+              </dl>
+            </article>
+            <article class="connection-card">
+              <div class="connection-card__head">
+                <span>云端中转</span>
+                <span id="cloudBadge" class="badge badge--neutral">未连接</span>
+              </div>
+              <dl class="kv">
+                <div><dt>云端地址</dt><dd id="cloudUrlValue">-</dd></div>
+                <div><dt>队列长度</dt><dd id="cloudQueueValue">0</dd></div>
+                <div><dt>最近出站</dt><dd id="cloudLastOutboundValue">-</dd></div>
+              </dl>
+            </article>
+          </div>
+        </section>
+
+        <section class="card card--wide mobile-flow-card" data-mobile-section="config">
+          <div class="section-head">
+            <div>
+              <p class="section-kicker">关键配置</p>
+              <h2>桥接与控制台参数</h2>
+            </div>
+            <span class="section-tip">保存后会自动重启桥接运行时</span>
+          </div>
+
+          <form id="configForm" class="config-form">
+            <div class="fieldset">
+              <h3>基础参数</h3>
+              <label>
+                <span>桥接 ID</span>
+                <input name="bridgeId" type="text" required />
+              </label>
+              <label>
+                <span>日志级别</span>
+                <select name="logLevel">
+                  <option value="debug">debug</option>
+                  <option value="info">info</option>
+                  <option value="warn">warn</option>
+                  <option value="error">error</option>
+                </select>
+              </label>
+            </div>
+
+            <div class="fieldset">
+              <h3>控制面板</h3>
+              <label>
+                <span>监听地址</span>
+                <input name="controlPanel.bindHost" type="text" required />
+              </label>
+              <label>
+                <span>监听端口</span>
+                <input name="controlPanel.port" type="number" min="1" required />
+              </label>
+            </div>
+
+            <div class="fieldset">
+              <h3>云端中转</h3>
+              <label class="field--wide">
+                <span>云端 WebSocket 地址</span>
+                <input name="cloudRelay.url" type="url" required />
+              </label>
+              <label class="field--wide field--secret">
+                <span>云端 Token</span>
+                <input name="cloudRelay.authToken" type="password" required />
+                <button type="button" class="toggle-secret">显示</button>
+              </label>
+              <label>
+                <span>基础重连 ms</span>
+                <input name="cloudRelay.reconnectBaseMs" type="number" min="100" required />
+              </label>
+              <label>
+                <span>最大重连 ms</span>
+                <input name="cloudRelay.reconnectMaxMs" type="number" min="1000" required />
+              </label>
+              <label>
+                <span>队列上限</span>
+                <input name="cloudRelay.queueLimit" type="number" min="1" required />
+              </label>
+              <label>
+                <span>心跳间隔 ms</span>
+                <input name="cloudRelay.pingIntervalMs" type="number" min="1000" required />
+              </label>
+            </div>
+
+            <div class="fieldset">
+              <h3>千寻接入</h3>
+              <label>
+                <span>监听地址</span>
+                <input name="qianxun.bindHost" type="text" required />
+              </label>
+              <label>
+                <span>监听端口</span>
+                <input name="qianxun.port" type="number" min="1" required />
+              </label>
+              <label class="field--wide">
+                <span>WebSocket 路径</span>
+                <input name="qianxun.path" type="text" required />
+              </label>
+              <label class="field--wide field--secret">
+                <span>千寻 Safekey</span>
+                <input name="qianxun.safekey" type="password" required />
+                <button type="button" class="toggle-secret">显示</button>
+              </label>
+              <label class="field--wide">
+                <span>固定账号 wxid（可留空）</span>
+                <input name="qianxun.accountWxid" type="text" />
+              </label>
+              <label>
+                <span>请求超时 ms</span>
+                <input name="qianxun.requestTimeoutMs" type="number" min="1000" required />
+              </label>
+              <label class="checkbox">
+                <input name="qianxun.refreshGroupListOnLogin" type="checkbox" />
+                <span>登录成功后自动刷新群聊列表</span>
+              </label>
+            </div>
+
+            <div class="fieldset">
+              <h3>群成员目录</h3>
+              <label class="field--wide">
+                <span>缓存文件</span>
+                <input name="groupDirectory.cacheFile" type="text" required />
+              </label>
+              <label class="field--wide">
+                <span>别名文件</span>
+                <input name="groupDirectory.aliasFile" type="text" required />
+              </label>
+              <label>
+                <span>缓存失效 ms</span>
+                <input name="groupDirectory.staleMs" type="number" min="1000" required />
+              </label>
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" class="button button--primary">保存配置并重启</button>
+              <p id="configMessage" class="form-message"></p>
+            </div>
+          </form>
+        </section>
+
+        <section class="card mobile-flow-card" data-mobile-section="config">
+          <div class="section-head">
+            <div>
+              <p class="section-kicker">群成员映射</p>
+              <h2>别名覆盖</h2>
+            </div>
+            <button id="refreshGroupDirectoryBtn" class="button button--ghost">刷新目录</button>
+          </div>
+          <p class="panel-note">
+            JSON 结构支持 `global` 和 `groups` 两层覆盖，别名优先级高于千寻返回的群昵称。
+          </p>
+          <textarea id="aliasesEditor" class="codebox" spellcheck="false"></textarea>
+          <div class="form-actions">
+            <button id="saveAliasesBtn" class="button button--primary" type="button">保存别名</button>
+            <p id="aliasesMessage" class="form-message"></p>
+          </div>
+        </section>
+
+        <section class="card mobile-flow-card" data-mobile-section="test">
+          <div class="section-head">
+            <div>
+              <p class="section-kicker">本地测试</p>
+              <h2>常用操作</h2>
+            </div>
+            <span class="section-tip">执行结果会显示在下方</span>
+          </div>
+
+          <div class="test-stack">
+            <form id="sendTextForm" class="mini-form">
+              <h3>发送文本</h3>
+              <label>
+                <span>目标 wxid</span>
+                <input name="targetWxid" type="text" required />
+              </label>
+              <label>
+                <span>账号 wxid（可空）</span>
+                <input name="accountWxid" type="text" />
+              </label>
+              <label class="field--wide">
+                <span>消息内容</span>
+                <textarea name="msg" rows="4" required></textarea>
+              </label>
+              <button type="submit" class="button button--secondary">发送测试消息</button>
+            </form>
+
+            <form id="refreshGroupForm" class="mini-form">
+              <h3>刷新群成员</h3>
+              <label class="field--wide">
+                <span>群 wxid</span>
+                <input name="groupWxid" type="text" required />
+              </label>
+              <button type="submit" class="button button--secondary">刷新单个群</button>
+              <button id="refreshGroupListBtn" type="button" class="button button--ghost">刷新全部群聊</button>
+            </form>
+
+            <form id="lookupMemberForm" class="mini-form">
+              <h3>查成员显示名</h3>
+              <label>
+                <span>群 wxid</span>
+                <input name="groupWxid" type="text" required />
+              </label>
+              <label>
+                <span>成员 wxid</span>
+                <input name="memberWxid" type="text" required />
+              </label>
+              <button type="submit" class="button button--secondary">查询映射结果</button>
+            </form>
+
+            <form id="rawApiForm" class="mini-form">
+              <h3>原始千寻 API</h3>
+              <label>
+                <span>API 类型</span>
+                <input name="apiType" type="text" placeholder="getGroupList" required />
+              </label>
+              <label>
+                <span>账号 wxid（可空）</span>
+                <input name="accountWxid" type="text" />
+              </label>
+              <label class="field--wide">
+                <span>Payload JSON</span>
+                <textarea name="payload" rows="5">{}</textarea>
+              </label>
+              <button type="submit" class="button button--secondary">执行原始接口</button>
+            </form>
+          </div>
+
+          <div class="result-panel">
+            <div class="result-panel__head">
+              <h3>测试结果</h3>
+              <button id="clearResultBtn" type="button" class="button button--ghost">清空</button>
+            </div>
+            <pre id="testResult" class="codebox codebox--result"></pre>
+          </div>
+        </section>
+
+        <section class="card card--wide mobile-flow-card" data-mobile-section="overview">
+          <div class="section-head">
+            <div>
+              <p class="section-kicker">群目录</p>
+              <h2>当前缓存的群和成员</h2>
+            </div>
+            <span id="groupDirectoryMeta" class="section-tip">未加载</span>
+          </div>
+          <div id="groupsList" class="group-list"></div>
+        </section>
+
+        <section class="card mobile-flow-card" data-mobile-section="logs">
+          <div class="section-head">
+            <div>
+              <p class="section-kicker">最近事件</p>
+              <h2>消息流转</h2>
+            </div>
+          </div>
+          <div id="eventsList" class="feed"></div>
+        </section>
+
+        <section class="card mobile-flow-card" data-mobile-section="logs">
+          <div class="section-head">
+            <div>
+              <p class="section-kicker">最近异常</p>
+              <h2>错误追踪</h2>
+            </div>
+          </div>
+          <div id="errorsList" class="feed feed--danger"></div>
+        </section>
+      </main>
+    </div>
+
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>

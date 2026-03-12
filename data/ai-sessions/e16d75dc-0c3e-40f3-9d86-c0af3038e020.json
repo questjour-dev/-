@@ -1,0 +1,266 @@
+{
+  "id": "e16d75dc-0c3e-40f3-9d86-c0af3038e020",
+  "userId": "57122308333@chatroom::wxid_l3pbg8acvwvp22",
+  "channel": "group",
+  "state": "completed",
+  "command": null,
+  "commandId": null,
+  "params": {},
+  "missingParams": [],
+  "messages": [
+    {
+      "role": "user",
+      "content": "@天迹\\u2005@天迹\\u2005QJDLD12954536042",
+      "timestamp": 1773293491815
+    },
+    {
+      "role": "assistant",
+      "content": "{\n  \"command\": \"查查详情\",\n  \"params\": {\n    \"waybillCode\": \"QJDLD12954536042\"\n  }\n}",
+      "timestamp": 1773293491815
+    }
+  ],
+  "createdAt": 1773293491814,
+  "updatedAt": 1773293492063,
+  "timeoutMs": 300000,
+  "metadata": {},
+  "result": {
+    "success": true,
+    "message": "🪪 核心信息\n物流状态：逆向退分拣中心完成\n运单： QJDLD12954536042\n\n🗺️ 收货信息\n电话： 18871314567\n地址： 湖北省/黄冈市/黄州区湖北省 黄冈市 黄州区 路口镇黄冈之星21栋2003 -18871314567-误购-\n\n📋 商品明细\n总件数： 1 件\n34014615-D-WU-D110(200X220X24)...\n\n📝 取件备注\n尺寸拍错\r备注：纯配取件\n\n🛣️ 取件链路\n状态： 取件完成 (已收货)\n预约： 2026-01-05\n妥投： 2026-01-05 17:18:00\n师傅： 高森涛",
+    "data": {
+      "pickupCode": "QJDLD12954536042",
+      "retentional": null,
+      "totalPrice": null,
+      "waybillDetailInfo": {
+        "orgName": "武汉宝宣贸易",
+        "dcName": "鄂州配送中心",
+        "whNo": "2",
+        "siteName": "天迹物流",
+        "road": "0",
+        "multilevel": true,
+        "waybillCode": "QJDLD12954536042",
+        "orderType": 1,
+        "orderSource": 50,
+        "waybillStatus": 90,
+        "shopOrderSource": 0,
+        "owner": "EBU4418046657349",
+        "ownerType": 0
+      },
+      "pickupInfo": {
+        "originalWaybillCode": "84883696",
+        "newWaybillCode": "",
+        "pickupExpressSheetNo": null,
+        "remark": "纯配取件",
+        "description": "尺寸拍错",
+        "invoiced": false,
+        "invoiceCopied": false,
+        "outerPacking": false,
+        "examiningReport": false,
+        "owner": "EBU4418046657349",
+        "ownerType": "0",
+        "retentionalReason": null,
+        "retentional": false,
+        "shopOrderSource": 0
+      },
+      "goodsInfoList": [
+        {
+          "goodsNo": "JDLD12954536042-1-1",
+          "received": true,
+          "goodsName": "34014615-D-WU-D110(200X220X24)15083#（床垫）",
+          "goodsMark": "",
+          "quantity": 1,
+          "price": null,
+          "accessoryDetail": "无",
+          "expansion2": false,
+          "goodsLenWidthHeight": null,
+          "packageStatus": null,
+          "weight": null,
+          "packageGoodsDetailVOList": null
+        }
+      ],
+      "commonInfo": {
+        "customerInfo": {
+          "customerName": "蔡",
+          "customerPhone": "188****4567",
+          "detailedAddress": "湖北省/黄冈市/黄州区湖北省 黄冈市 黄州区 路口镇黄冈之星21栋2003 -18871314567-误购-",
+          "orderedTime": "2026-01-04 14:15",
+          "firstAppointmentTime": "2026-01-05",
+          "appointmentTime": "2026-01-05"
+        },
+        "waybillOperationLogList": [
+          {
+            "operationType": "逆向退分拣中心完成",
+            "result": "成功",
+            "operationDescription": "操作人：pidongliang, 操作时间：2026-01-07 18:08:21, 主机名：host-11-73-250-32||2026-01-07 18:08:21",
+            "operationUnit": null,
+            "operatorName": null,
+            "operationTime": "2026-01-07 18:08:24",
+            "esignImgs": null,
+            "urls": null,
+            "createTime": "2026-01-07T10:08:24.000+0000",
+            "imgType": 0
+          },
+          {
+            "operationType": "逆向退备件库",
+            "result": "成功",
+            "operationDescription": "入备件库完成|库房:鄂州大件备件库-CHN|操作人:tanjingrui1|运单号:JDLD12954536042|操作时间:2026-01-07 18:04:04||2026-01-07 18:04:04",
+            "operationUnit": "天迹物流",
+            "operatorName": null,
+            "operationTime": "2026-01-07 18:04:05",
+            "esignImgs": null,
+            "urls": null,
+            "createTime": "2026-01-07T10:04:05.000+0000",
+            "imgType": 0
+          },
+          {
+            "operationType": "退货收货",
+            "result": "失败",
+            "operationDescription": "承运商天迹物流退货收货！ 数据详情：运单号：QJDLD12954536042，路由类型：取件单回库，承运商编号：6011265，承运商名称：天迹物流，操作人：陈乔波，操作人编号：20486250，路由节点id：101066，承运商路由id：28496233,host-11-157-251-53|worker",
+            "operationUnit": "天迹物流",
+            "operatorName": null,
+            "operationTime": "2026-01-06 06:01:59",
+            "esignImgs": null,
+            "urls": null,
+            "createTime": "2026-01-05T22:01:59.000+0000",
+            "imgType": 0
+          },
+          {
+            "operationType": "退货收货",
+            "result": "失败",
+            "operationDescription": "承运商天迹物流退货收货！ 数据详情：运单号：QJDLD12954536042，路由类型：取件单回库，承运商编号：6011265，承运商名称：天迹物流，操作人：陈乔波，操作人编号：20486250，路由节点id：101066，承运商路由id：28496233,host-11-157-242-165|worker",
+            "operationUnit": "天迹物流",
+            "operatorName": null,
+            "operationTime": "2026-01-06 06:01:56",
+            "esignImgs": null,
+            "urls": null,
+            "createTime": "2026-01-05T22:01:56.000+0000",
+            "imgType": 0
+          },
+          {
+            "operationType": "退货收货",
+            "result": "失败",
+            "operationDescription": "承运商天迹物流退货收货！ 数据详情：运单号：QJDLD12954536042，路由类型：取件单回库，承运商编号：6011265，承运商名称：天迹物流，操作人：陈乔波，操作人编号：20486250，路由节点id：101066，承运商路由id：28496233,host-11-157-251-53|worker",
+            "operationUnit": "天迹物流",
+            "operatorName": null,
+            "operationTime": "2026-01-06 06:01:53",
+            "esignImgs": null,
+            "urls": null,
+            "createTime": "2026-01-05T22:01:53.000+0000",
+            "imgType": 0
+          },
+          {
+            "operationType": "退货收货",
+            "result": "失败",
+            "operationDescription": "承运商天迹物流退货收货！ 数据详情：运单号：QJDLD12954536042，路由类型：取件单回库，承运商编号：6011265，承运商名称：天迹物流，操作人：陈乔波，操作人编号：20486250，路由节点id：101066，承运商路由id：28496233,host-11-146-217-97|worker",
+            "operationUnit": "天迹物流",
+            "operatorName": null,
+            "operationTime": "2026-01-06 06:01:50",
+            "esignImgs": null,
+            "urls": null,
+            "createTime": "2026-01-05T22:01:50.000+0000",
+            "imgType": 0
+          },
+          {
+            "operationType": "退货收货",
+            "result": "失败",
+            "operationDescription": "承运商天迹物流退货收货！ 数据详情：运单号：QJDLD12954536042，路由类型：取件单回库，承运商编号：6011265，承运商名称：天迹物流，操作人：陈乔波，操作人编号：20486250，路由节点id：101066，承运商路由id：28496233,host-11-157-251-53|worker",
+            "operationUnit": "天迹物流",
+            "operatorName": null,
+            "operationTime": "2026-01-06 06:01:46",
+            "esignImgs": null,
+            "urls": null,
+            "createTime": "2026-01-05T22:01:46.000+0000",
+            "imgType": 0
+          },
+          {
+            "operationType": "退货收货",
+            "result": "失败",
+            "operationDescription": "承运商天迹物流退货收货！ 数据详情：运单号：QJDLD12954536042，路由类型：取件单回库，承运商编号：6011265，承运商名称：天迹物流，操作人：陈乔波，操作人编号：20486250，路由节点id：101066，承运商路由id：28496233,host-11-137-85-130|worker",
+            "operationUnit": "天迹物流",
+            "operatorName": null,
+            "operationTime": "2026-01-06 06:01:42",
+            "esignImgs": null,
+            "urls": null,
+            "createTime": "2026-01-05T22:01:42.000+0000",
+            "imgType": 0
+          },
+          {
+            "operationType": "带包装打包服务确认",
+            "result": "成功",
+            "operationDescription": "操作人编号：20277927,操作人姓名：高森涛,终端号：null,商品编号：JDLD12954536042-1-1,服务类型：带包装打包，服务小项：上门打包,服务唯一码：64831568,host-11-146-140-119|web",
+            "operationUnit": null,
+            "operatorName": null,
+            "operationTime": "2026-01-05 17:24:35",
+            "esignImgs": null,
+            "urls": null,
+            "createTime": "2026-01-05T09:24:35.000+0000",
+            "imgType": 0
+          },
+          {
+            "operationType": "取件完成",
+            "result": "成功",
+            "operationDescription": "操作人编号：20277927，操作人姓名：高森涛，pos终端：AND007da03dfb6ae1af，host-11-146-217-97|web||2026-01-05 17:18:24",
+            "operationUnit": "天迹物流",
+            "operatorName": null,
+            "operationTime": "2026-01-05 17:18:26",
+            "esignImgs": null,
+            "urls": [],
+            "createTime": "2026-01-05T09:18:26.000+0000",
+            "imgType": 2
+          },
+          {
+            "operationType": "路由生成",
+            "result": "成功",
+            "operationDescription": "取件单回库,路由创建成功,host-11-146-217-97|worker",
+            "operationUnit": "6011265",
+            "operatorName": null,
+            "operationTime": "2026-01-05 17:18:26",
+            "esignImgs": null,
+            "urls": null,
+            "createTime": "2026-01-05T09:18:26.000+0000",
+            "imgType": 0
+          },
+          {
+            "operationType": "取件经纬度获取",
+            "result": "成功",
+            "operationDescription": "经纬度：【114.92917;30.464769】 取件经纬度获取地址与客户收货地址一致",
+            "operationUnit": null,
+            "operatorName": null,
+            "operationTime": "2026-01-05 17:18:25",
+            "esignImgs": null,
+            "urls": null,
+            "createTime": "2026-01-05T09:18:25.000+0000",
+            "imgType": 0
+          },
+          {
+            "operationType": "生成PDA取件任务",
+            "result": "成功",
+            "operationDescription": "操作人编号：20277927，操作人姓名：高森涛,host-11-73-66-64|web",
+            "operationUnit": "天迹物流",
+            "operatorName": null,
+            "operationTime": "2026-01-05 16:32:25",
+            "esignImgs": null,
+            "urls": null,
+            "createTime": "2026-01-05T08:32:25.000+0000",
+            "imgType": 0
+          },
+          {
+            "operationType": "调度下发保存成功",
+            "result": "成功",
+            "operationDescription": "host-11-157-221-82",
+            "operationUnit": "天迹物流",
+            "operatorName": null,
+            "operationTime": "2026-01-04 14:15:45",
+            "esignImgs": null,
+            "urls": null,
+            "createTime": "2026-01-04T06:15:45.000+0000",
+            "imgType": 0
+          }
+        ],
+        "submitOperationLogList": [],
+        "serviceOperationLogList": []
+      },
+      "propertyMark": "无",
+      "_resolvedPhone": "18871314567"
+    }
+  }
+}
